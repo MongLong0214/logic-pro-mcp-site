@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 import { fetchFromBuild } from "../scripts/lib/next-server.mjs";
+import releaseFacts from "../app/content/release-facts.json" with { type: "json" };
 
 async function render(pathname = "/") {
   return fetchFromBuild(pathname);
@@ -55,9 +56,9 @@ test("Given the production build, when the landing page renders, then product pr
     price: 0,
     priceCurrency: "USD",
   });
-  assert.equal(jsonLd["@graph"][3].softwareVersion, "3.19.0");
+  assert.equal(jsonLd["@graph"][3].softwareVersion, releaseFacts.version);
   assert.deepEqual(jsonLd["@graph"][1].publisher, { "@id": "https://logicpromcp.com/#organization" });
-  assert.match(html, /blob\/v3\.19\.0\/docs\/API\.md/);
+  assert.match(html, new RegExp(`blob/v${releaseFacts.version.replaceAll(".", "\\.")}/docs/API\\.md`));
   assert.match(html, /rel="canonical" href="https:\/\/logicpromcp\.com"/);
   assert.match(html, /<meta name="theme-color" content="#f1f0eb"\/>/);
   assert.match(html, /<meta name="google-site-verification" content="bUwMzrGp8x19XCEN1zdyLQTR4IfRIwGXfOOcEikcnGc"\/>/);
@@ -112,8 +113,8 @@ test("Given either LLM discovery route, product guidance stays on the published 
     const response = await render(pathname);
     assert.equal(response.status, 200);
     const text = await response.text();
-    assert.match(text, /v3\.19\.0/);
-    assert.match(text, /blob\/v3\.19\.0\/docs\/API\.md/);
+    assert.ok(text.includes(`v${releaseFacts.version}`));
+    assert.match(text, new RegExp(`blob/v${releaseFacts.version.replaceAll(".", "\\.")}/docs/API\\.md`));
     assert.doesNotMatch(text, /blob\/main\//);
   }
 });
@@ -165,4 +166,21 @@ test("Given the approved acquisition manifest, when every route renders, then ea
   }
   assert.equal(titles.size, acquisitionRoutes.length);
   assert.equal(headings.size, acquisitionRoutes.length);
+});
+
+test("Given release-facts.json, when the landing page and llms.txt render, then they show its version, date, distribution state and changes", async () => {
+  const decode = (value) => value.replaceAll("&quot;", '"').replaceAll("&#x27;", "'").replaceAll("&amp;", "&").replaceAll("&lt;", "<").replaceAll("&gt;", ">");
+  const flat = (value) => decode(value.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+  const home = flat(await (await render("/")).text());
+  const llms = flat(await (await render("/llms.txt")).text());
+  assert.match(releaseFacts.version, /^\d+\.\d+\.\d+$/);
+  for (const surface of [home, llms]) {
+    assert.ok(surface.includes(`v${releaseFacts.version}`));
+    for (const text of [releaseFacts.distribution.github, releaseFacts.distribution.packageManagers, releaseFacts.distribution.getToday, releaseFacts.clientNote, ...releaseFacts.changes]) {
+      assert.ok(surface.includes(flat(text)), `missing from rendered output: ${text.slice(0, 60)}`);
+    }
+  }
+  assert.ok(home.includes(releaseFacts.releaseDateLabel));
+  assert.ok(llms.includes(releaseFacts.releaseDate));
+  assert.doesNotMatch(home + llms, new RegExp(`3\\.19\\.0 is (the )?(latest|current)`, "i"));
 });

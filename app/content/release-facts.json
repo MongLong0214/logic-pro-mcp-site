@@ -1,0 +1,25 @@
+{
+  "version": "3.20.0",
+  "releaseDate": "2026-11-29",
+  "releaseDateLabel": "November 29, 2026",
+  "factsAsOf": "2026-11-30",
+  "measurementScope": "Logic Pro 13.0 (7801), ko-KR, one host, medians unless stated",
+  "distribution": {
+    "github": "GitHub release v3.20.0 (2026-11-29) is the Latest release.",
+    "packageManagers": "Homebrew and the MCP registry are deliberately still on 3.19.0 and move straight to 3.20.1, expected within about a day. brew install gives 3.19.0 until then.",
+    "getToday": "To get 3.20.0 today, use the pinned shell installer at the v3.20.0 tag (it needs the SHA256 from the release) or build from source.",
+    "next": "3.20.1 will carry two fixes now under Unreleased: set_volume and set_pan range read with each sample, and send-to-bus re-checks before the press."
+  },
+  "clientNote": "Claude Desktop is not a supported client.",
+  "changes": [
+    "mixer.set_volume: about 530 ms before, about 90 ms now (median, Logic Pro 13.0 (7801), ko-KR, one host). Still verified by a second agreeing read.",
+    "tracks mute, solo and arm: medians 1431, 1402 and 1458 ms before, 336, 326 and 405 ms now (10 calls each, Logic frontmost; Logic Pro 13.0 (7801), ko-KR, one host). The first call of each operation per document takes 1.0 to 1.5 s.",
+    "tracks select: 2085 ms before, 741 ms now (10 calls, Logic frontmost; Logic Pro 13.0 (7801), ko-KR, one host).",
+    "inspect_session with allow_ui_navigation reports association coverage partial (4 rows) in the Tracks mixer view with List Editors closed; the track selection was restored in 20 of 20 fresh-copy runs and 60 of 60 in a soak (Logic Pro 13.0 (7801), ko-KR, one host). With List Editors open, or in the All view, coverage stays unavailable or unstable.",
+    "set_send_output_verified accepts allow_create_aux with replace_existing:true; Logic creates the Aux, verified by readback (3 of 3 sequences, Logic Pro 13.0 (7801), ko-KR, one host). Each step takes about 10 to 14 s; only Bus 1 was measured; the Aux is never removed; creating a Send directly to a bus is still refused.",
+    "goto_bar and goto_position answer State A on the default Beats & Project display at bar.beat precision, and are about 0.4 s shorter (about 2.9 s to about 2.5 s, one host).",
+    "Stem export works with the Export panel in List view: 6 of 8 List-view runs wrote the file (Logic Pro 13.0 (7801), ko-KR); Logic 12.4 not run.",
+    "logic_system health reports top-level server_version and pid, so a caller can tell which binary answered."
+  ],
+  "knownLimits": "Known limits ship with 3.20.0: send-to-bus peer-check gaps, tracks toggle edge cases, and set_volume and set_pan range read once per call."
+}

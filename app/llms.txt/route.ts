@@ -1,6 +1,8 @@
 import { githubUrl, siteUrl } from "../site-config";
 import { productFacts } from "../content/product-facts";
 
+const release = productFacts.release;
+
 const content = `# Logic Pro MCP
 
 > Open-source local Model Context Protocol server for Claude, Cursor, VS Code, and custom AI agents to compose, control, inspect, and verify work in Logic Pro.
@@ -11,8 +13,24 @@ Published release: [v${productFacts.version}](${githubUrl}/releases/tag/v${produ
 License: MIT
 Platform: ${productFacts.requirements}
 Qualification: ${productFacts.qualification}
+Released: ${release.releaseDate}
+
+## Distribution state (as of ${release.factsAsOf})
+
+${release.distribution.github}
+${release.distribution.packageManagers}
+${release.distribution.getToday}
+${release.clientNote}
+
+## What changed in ${productFacts.version} (${release.measurementScope})
+
+${release.changes.map((change) => `- ${change}`).join("\n")}
+
+${release.knownLimits}
 
 ## Install
+
+Homebrew installs 3.19.0 until 3.20.1 is published; see the distribution state above.
 
 brew tap MongLong0214/logic-pro-mcp https://github.com/MongLong0214/logic-pro-mcp
 brew trust monglong0214/logic-pro-mcp
@@ -29,7 +47,7 @@ LogicProMCP doctor --profile core --client claude-code
 ## Installation guides
 
 - [Claude Code](${siteUrl}/install/claude-code)
-- [Claude Desktop](${siteUrl}/install/claude-desktop)
+- [Claude Desktop (not a supported client)](${siteUrl}/install/claude-desktop)
 - [Cursor](${siteUrl}/install/cursor)
 - [VS Code](${siteUrl}/install/vscode)
 

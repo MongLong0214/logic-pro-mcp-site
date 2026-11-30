@@ -30,6 +30,6 @@ export function InstallDesk({ registrations }: Readonly<{ registrations: Readonl
       <div className="install-step-heading"><span>{String(index + 1).padStart(2, "0")}</span><h3>{item.title}</h3></div>
       {item.command ? <CopyCommand key={client.id + item.step} command={item.command} label="Copy command" event={{ name: "install_command_copied", page: "/", placement: "workflow", destination_host: "", client: client.id, command_step: item.step }} /> : <p>Use the complete setup guide below for this registration step.</p>}
     </article>)}</div>
-    <div className="install-after"><p>Grant permissions to the application that launches the server. A connected client is discovery—not proof of a verified Logic write.</p><Link href={client.route} prefetch={false}>Complete {client.name} setup</Link></div>
+    <div className="install-after">{client.id === "claude-desktop" ? <p>{productFacts.release.clientNote}</p> : null}<p>{productFacts.release.distribution.packageManagers}</p><p>Grant permissions to the application that launches the server. A connected client is discovery—not proof of a verified Logic write.</p><Link href={client.route} prefetch={false}>Complete {client.name} setup</Link></div>
   </div>;
 }
