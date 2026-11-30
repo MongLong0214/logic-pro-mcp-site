@@ -31,14 +31,14 @@ type EvidenceSource = Pick<ClaimEvidence,
 
 const accessedAt = "2026-10-24T19:37:10Z";
 // Product-doc snapshots are re-taken on every release change; client docs keep their 90-day window.
-const productAccessedAt = "2026-11-30T01:15:21Z";
+const productAccessedAt = "2026-11-30T08:25:25Z";
 const taggedSetup = {
   sourceType: "tagged-source",
   sourceUrl: productFacts.setupUrl,
   sourceRef: `v${productFacts.version}:docs/SETUP.md#Install`,
   sourceHeading: "Install",
   evidenceFile: `docs/evidence/product-setup-v${productFacts.version}.txt`,
-  sourceSha256: "939be1f9ac656fb87310ac9dc0449c217c0d88658fd82f014080152f121fef05",
+  sourceSha256: "82f3275d2a5268c6badf53e101369d01c5a90c09fe13516e8d445d90d9d57b63",
   accessedAt: productAccessedAt,
   expiryPolicy: "on-release-change",
   expiresAt: null,
@@ -48,7 +48,7 @@ const taggedApi = {
   sourceType: "tagged-source", sourceUrl: productFacts.apiUrl,
   sourceRef: `v${productFacts.version}:docs/API.md#logic_midi`, sourceHeading: "logic_midi",
   evidenceFile: `docs/evidence/product-api-v${productFacts.version}.txt`,
-  sourceSha256: "1dc8fed59792d6be3fe688946efbe69d59d08d56b3c012cfd67cbe85e996ab48",
+  sourceSha256: "bcff80b9b2679b0535b6a68eaeed37cfe9f14a89aad0377ddc89d9892161bc60",
   accessedAt: productAccessedAt, expiryPolicy: "on-release-change", expiresAt: null,
   sourceExcerpt: "Send-only success responses return an Honest Contract State B JSON envelope because CoreMIDI/MMC writes have no deterministic readback:",
 } as const satisfies EvidenceSource;
@@ -56,7 +56,7 @@ const taggedSecurity = {
   sourceType: "tagged-source", sourceUrl: productFacts.securityUrl,
   sourceRef: `v${productFacts.version}:SECURITY.md#Verified-plugin-apply-back-gate`, sourceHeading: "Verified plugin apply-back gate",
   evidenceFile: `docs/evidence/product-security-v${productFacts.version}.txt`,
-  sourceSha256: "c82b1477953cdc21a5a44fcd6380bb1ca9430b65a4fd3a2c5f52c83ac4f3cf21",
+  sourceSha256: "98f8f145cec8939d9ab75028a258e1f29a1f492cf242e54817a783bbfb1a6877",
   accessedAt: productAccessedAt, expiryPolicy: "on-release-change", expiresAt: null,
   sourceExcerpt: "State A is emitted only after post-write inventory readback observes the requested plugin at the requested slot.",
 } as const satisfies EvidenceSource;
@@ -65,7 +65,7 @@ const taggedReadme = {
   sourceRef: `v${productFacts.version}:README.md#logic-pro-mcp`,
   sourceHeading: "Logic Pro MCP",
   evidenceFile: `docs/evidence/product-readme-v${productFacts.version}.txt`,
-  sourceSha256: "fb4c589fa5a411b5e89016686d79f6de6febede3326ea7e90aa85ee87a9522c6",
+  sourceSha256: "8b591f50bd19d3a03b4360da3692a4b1f6d16ed092c83d231ee22a6dbaf6daca",
   accessedAt: productAccessedAt, expiryPolicy: "on-release-change", expiresAt: null,
   sourceExcerpt: "A local [Model Context Protocol](https://modelcontextprotocol.io) server that lets an MCP client",
 } as const satisfies EvidenceSource;
@@ -75,7 +75,7 @@ const taggedQualification = {
   sourceRef: `v${productFacts.version}:docs/qualification/NOT_QUALIFIED_ON_LOGIC13.md#Operations-not-qualified-on-Logic-Pro-13-0-7801`,
   sourceHeading: "Operations not qualified on Logic Pro 13.0 (7801)",
   evidenceFile: `docs/evidence/product-qualification-v${productFacts.version}.txt`,
-  sourceSha256: "1deeccc93276783ae9cc873bb2727dcb70e4e878dce882b44e603833ca12cf41",
+  sourceSha256: "d7bd9c34214a6da59a108892f77191ef45dee6fe8c36325f67712ad95617bedd",
   accessedAt: productAccessedAt, expiryPolicy: "on-release-change", expiresAt: null,
   sourceExcerpt: "Nothing listed here is reported as qualified.",
 } as const satisfies EvidenceSource;
