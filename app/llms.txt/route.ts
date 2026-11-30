@@ -30,7 +30,7 @@ ${release.knownLimits}
 
 ## Install
 
-Homebrew installs 3.19.0 until 3.20.1 is published; see the distribution state above.
+${release.distribution.packageManagers}
 
 brew tap MongLong0214/logic-pro-mcp https://github.com/MongLong0214/logic-pro-mcp
 brew trust monglong0214/logic-pro-mcp
