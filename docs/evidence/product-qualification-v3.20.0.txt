@@ -1,0 +1,40 @@
+Source URL: https://github.com/MongLong0214/logic-pro-mcp/blob/v3.20.0/docs/qualification/NOT_QUALIFIED_ON_LOGIC13.md
+Source tag: v3.20.0
+Source path: docs/qualification/NOT_QUALIFIED_ON_LOGIC13.md
+Source headings: Operations not qualified on Logic Pro 13.0 (7801); By reason
+Accessed UTC: 2026-11-30T01:15:21Z
+Expiry policy: on-release-change
+Original source SHA256: 3f5dd066bb8404ab6c47531564f499deacdc6654739caf591401fef81f7fda73
+Original Git blob SHA: 942e0ec8b79e806f792880a1d23790272521bb8d
+Snapshot note: taken from the published tag v3.20.0 (tag object e4c130bf532430393c6aa37a4a4f80d62e8257f0, commit 81252cefece3c11ee0ea38075cba2c607bb42cd7).
+
+Exact excerpts (selected, noncontiguous):
+# Operations not qualified on Logic Pro 13.0 (7801)
+
+Generated from `docs/qualification/not-qualified-logic13.json`. Do not edit by hand:
+`QualificationNotQualifiedListTests` fails when this file differs from the generator.
+
+An operation is listed here when the live gate does not EXERCISE it: the real handler ran,
+an independent readback was compared, and (for a write) the restore was read back.
+Nothing listed here is reported as qualified.
+
+Listed operations: 121
+
+## By reason
+
+| reason | count |
+|---|---|
+| `consent_probe_only` | 3 |
+| `env_precondition` | 2 |
+| `needs_fixture_value_check` | 2 |
+| `readback_not_compared` | 21 |
+| `readback_not_independent` | 1 |
+| `recipe_disabled` | 3 |
+| `recipe_refused` | 9 |
+| `restore_not_verified` | 1 |
+| `semantic_validator_unavailable` | 8 |
+| `unknown_param_probe_only` | 69 |
+| `unsupported_by_contract` | 2 |
+
+Also from README.md at the same tag, which gives the 138 total:
+| Surface | All 10 tools, 19 resources, 12 templates; 138 registered operations |

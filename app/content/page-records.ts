@@ -24,7 +24,7 @@ type PageRecord = Readonly<{
   client?: "claude-code" | "claude-desktop" | "cursor" | "vscode";
 }>;
 
-const commonPrerequisites = [productFacts.requirements, "Install the universal binary (arm64 and x86_64) from the project Homebrew tap. Release binaries are not Apple-signed or notarized, so a reinstalled binary may need its macOS grants again."] as const;
+const commonPrerequisites = [productFacts.requirements, `Install the universal binary (arm64 and x86_64) from the project Homebrew tap. Release binaries are not Apple-signed or notarized, so a reinstalled binary may need its macOS grants again. ${productFacts.release.distribution.packageManagers} ${productFacts.release.distribution.getToday}`] as const;
 
 export const pageRecords = {
   "/install/claude-code": {
@@ -42,7 +42,7 @@ export const pageRecords = {
   },
   "/install/claude-desktop": {
     path: "/install/claude-desktop", kind: "install", client: "claude-desktop", title: "Install Logic Pro MCP for Claude Desktop", description: "Configure Logic Pro MCP as a Claude Desktop local server on macOS, restart the host, inspect logs, and verify launcher-specific permissions.", eyebrow: "Claude Desktop installation", h1: "Install Logic Pro MCP for Claude Desktop.",
-    lead: "Claude Desktop reads local server definitions from its macOS configuration file. A full application restart is required after changing that file.", prerequisites: [commonPrerequisites[0], "Quit Claude Desktop before editing its local MCP configuration; preserve any existing mcpServers entries."],
+    lead: `${productFacts.release.clientNote} Claude Desktop reads local server definitions from its macOS configuration file. A full application restart is required after changing that file.`, prerequisites: [commonPrerequisites[0], "Quit Claude Desktop before editing its local MCP configuration; preserve any existing mcpServers entries."],
     steps: [
       { name: "Install Logic Pro MCP", text: "Install the universal server first so Claude Desktop can resolve the configured executable.", command: productFacts.installCommand },
       { name: "Locate the Desktop config", text: "Open Settings → Developer → Edit Config, or inspect the documented macOS file directly.", command: "open -a TextEdit \"$HOME/Library/Application Support/Claude/claude_desktop_config.json\"" },
@@ -51,7 +51,7 @@ export const pageRecords = {
       { name: "Grant Desktop-owned access", text: "Approve Accessibility and both Automation targets for Claude Desktop, the parent application that starts the stdio child.", command: productFacts.permissionCommand },
       { name: "Inspect server logs", text: "If tools are absent, inspect Claude's MCP logs and look for a command-not-found or JSON parse error before changing Logic settings.", command: "open \"$HOME/Library/Logs/Claude\"\nLogicProMCP doctor --profile core --client claude-desktop" },
     ],
-    success: "Claude Desktop exposes the logic-pro tools after a full restart, and its MCP log contains no launch or JSON configuration error.", boundary: "Claude Desktop Extensions and raw local JSON are separate installation mechanisms. This route documents the MCP standard's local configuration path, not an .mcpb extension package.", sourceUrl: "https://modelcontextprotocol.io/docs/develop/connect-local-servers", related: ["/guides/logic-pro-mcp", "/guides/control-logic-pro-with-claude"],
+    success: "Claude Desktop exposes the logic-pro tools after a full restart, and its MCP log contains no launch or JSON configuration error.", boundary: `${productFacts.release.clientNote} Claude Desktop Extensions and raw local JSON are separate installation mechanisms. This route documents the MCP standard's local configuration path, not an .mcpb extension package.`, sourceUrl: "https://modelcontextprotocol.io/docs/develop/connect-local-servers", related: ["/guides/logic-pro-mcp", "/guides/control-logic-pro-with-claude"],
   },
   "/install/cursor": {
     path: "/install/cursor", kind: "install", client: "cursor", title: "Install Logic Pro MCP in Cursor", description: "Add Logic Pro MCP to Cursor's global or project MCP JSON, enable its tools, diagnose the stdio launcher, and verify macOS TCC ownership.", eyebrow: "Cursor installation", h1: "Install Logic Pro MCP in Cursor.",
