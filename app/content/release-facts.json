@@ -1,28 +1,22 @@
 {
-  "version": "3.20.1",
-  "releaseDate": "2026-11-30",
-  "releaseDateLabel": "November 30, 2026",
-  "factsAsOf": "2026-11-30",
+  "version": "3.20.2",
+  "releaseDate": "2026-12-02",
+  "releaseDateLabel": "December 2, 2026",
+  "factsAsOf": "2026-12-02",
   "measurementScope": "Logic Pro 13.0 (7801), ko-KR, one host, medians unless stated",
   "distribution": {
-    "github": "GitHub release v3.20.1 (2026-11-30) is the Latest release. It supersedes 3.20.0, which was GitHub-only.",
-    "packageManagers": "v3.20.1 is the published stable on Homebrew, the MCP registry and GitHub. brew install gives 3.20.1.",
-    "getToday": "You can also use the pinned shell installer at the v3.20.1 tag (it needs the SHA256 from the release) or build from source.",
-    "next": "Changes after 3.20.1 appear under Unreleased in the project CHANGELOG."
+    "github": "GitHub release v3.20.2 (2026-12-02) is the Latest release.",
+    "packageManagers": "v3.20.2 is the published stable on Homebrew, the MCP registry and GitHub. brew install gives 3.20.2.",
+    "getToday": "You can also use the pinned shell installer at the v3.20.2 tag (it needs the SHA256 from the release) or build from source.",
+    "next": "Changes after 3.20.2 appear under Unreleased in the project CHANGELOG."
   },
   "clientNote": "Claude Desktop is not a supported client.",
   "changes": [
-    "mixer set_volume and set_pan no longer report success when the slider range changes during the call: the range is read with each sample, and a write verified on a different scale answers State B (set_volume about 94 ms, set_pan about 75 ms, medians of 10 calls, Logic Pro 13.0 (7801), ko-KR, one host).",
-    "set_send_output_verified with a Bus now rechecks the Send footprint, its control and Logic's foreground right before the press, and tells the caller to re-check the same target and retry only the needed step after a stale refusal.",
-    "set_send_output_verified with a Bus now presses only when the source's protected Send values are completely read and equal in both samples; otherwise it stops with State C and nothing pressed.",
-    "mixer.set_volume: about 530 ms before, about 90 ms now (median, Logic Pro 13.0 (7801), ko-KR, one host). Still verified by a second agreeing read.",
-    "tracks mute, solo and arm: medians 1431, 1402 and 1458 ms before, 336, 326 and 405 ms now (10 calls each, Logic frontmost; Logic Pro 13.0 (7801), ko-KR, one host). The first call of each operation per document takes 1.0 to 1.5 s.",
-    "tracks select: 2085 ms before, 741 ms now (10 calls, Logic frontmost; Logic Pro 13.0 (7801), ko-KR, one host).",
-    "inspect_session with allow_ui_navigation reports association coverage partial (4 rows) in the Tracks mixer view with List Editors closed; the track selection was restored in 20 of 20 fresh-copy runs and 60 of 60 in a soak (Logic Pro 13.0 (7801), ko-KR, one host). With List Editors open, or in the All view, coverage stays unavailable or unstable.",
-    "set_send_output_verified accepts allow_create_aux with replace_existing:true; Logic creates the Aux, verified by readback (3 of 3 sequences, Logic Pro 13.0 (7801), ko-KR, one host). Each step takes about 10 to 14 s; only Bus 1 was measured; the Aux is never removed; creating a Send directly to a bus is still refused.",
-    "goto_bar and goto_position answer State A on the default Beats & Project display at bar.beat precision, and are about 0.4 s shorter (about 2.9 s to about 2.5 s, one host).",
-    "Stem export works with the Export panel in List view: 6 of 8 List-view runs wrote the file (Logic Pro 13.0 (7801), ko-KR); Logic 12.4 not run.",
-    "logic_system health reports top-level server_version and pid, so a caller can tell which binary answered."
+    "Every Logic write that goes through the UI now refuses while a blocking dialog is open, not only transport, tracks and project (State C preflight_blocking_dialog; measured on Logic Pro 13.0 (7801), ko-KR, one host, with a Save As sheet open). Saga mixer writes are not covered yet.",
+    "insert_plugin can use the fourth Audio FX slot on Logic Pro 13.0 (7801), accepts Pitch Correction as the slot shows it (PitchCor) and closes the editor an insert opened (ko-KR, one host, one fresh project; other locales not measured).",
+    "Stem export from the Export panel's List view no longer refuses when the destination is reached through the sidebar volume row (#1553).",
+    "logic://transport/state reports read_timing, which phase of a read was slow and what ran on the Accessibility channel meanwhile, and a timeout names the measured cause first; timeout replies report Logic's CPU before the read and at the deadline. This makes the #1565 timeout measurable; it does not fix it.",
+    "logic://tracks, markers and project/info label a cached snapshot ax_live only while it is at most 5 s old, a stale tracks read asks the poller for a live refresh, and system health reports a null transport age before the first transport fetch."
   ],
-  "knownLimits": "Known limits ship with 3.20.1: send-to-bus peer-check gaps and tracks toggle edge cases remain; see the tagged documentation."
+  "knownLimits": "Known limits ship with 3.20.2: the first-read transport/state timeout of #1565, reported on one en-US Mac, is not reproduced and not fixed; send-to-bus peer-check gaps and tracks toggle edge cases remain; see the tagged documentation."
 }
