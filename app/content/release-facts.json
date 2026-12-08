@@ -10,7 +10,7 @@
     "getToday": "You can also use the pinned shell installer at the v3.20.3 tag (it needs the SHA256 from the release) or build from source.",
     "next": "Changes after 3.20.3 appear under Unreleased in the project CHANGELOG."
   },
-  "clientNote": "Claude Desktop is not a supported client.",
+  "clientNote": "Claude Desktop is supported: install the LogicProMCP.mcpb bundle from the release, or add the binary to claude_desktop_config.json, then grant the permissions to LogicProMCP itself.",
   "changes": [
     "Transport, tempo and Mixer reads no longer walk the rows of a table or outline in Logic's window. With Logic's Browser open, 3.20.2 timed out on 3 of 3 transport/state reads (26.7 s); 3.20.3 answered in 0.22 to 0.71 s (Logic Pro 13.0 (7801), en-US). #1565 is not confirmed fixed for its reporter, whose Browser was closed.",
     "A Control Bar census that cannot finish is a State C refusal that names the reason and never falls back to an unrelated toolbar; a cancelled read stops all Accessibility work; read_timing.ax_walks names why each pass stopped; LogicProMCP --probe-control-bar-census runs each pass once, read-only.",
