@@ -1,12 +1,12 @@
-Source URL: https://github.com/MongLong0214/logic-pro-mcp/blob/v3.20.2/README.md
-Source tag: v3.20.2
+Source URL: https://github.com/MongLong0214/logic-pro-mcp/blob/v3.20.3/README.md
+Source tag: v3.20.3
 Source path: README.md
 Source headings: Logic Pro MCP; Selected for Anthropic's Claude for Open Source program; At a Glance; Locales
-Accessed UTC: 2026-12-02T00:21:14Z
+Accessed UTC: 2026-12-08T05:15:43Z
 Expiry policy: on-release-change
-Original source SHA256: 070b060d1b43f2d8695f9323b265313d0d9438022d387611f336b7b27a4694cd
-Original Git blob SHA: 987f9e025430cc503a057e937ab4a6aba955ff41
-Snapshot note: taken from the published tag v3.20.2 (tag object b4677ea46f34d9dae9d05f9f6eda305310e7c4af, commit 8a911c8c428e4ef739b441b2ca02e7eecc8eddf3).
+Original source SHA256: 3920f28224322e97ab07f62b7d91904825a386459d7a35f4a40ec18c60ca9d45
+Original Git blob SHA: faa7371b328815d6f0ee37ad890ed79762037423
+Snapshot note: taken from the published tag v3.20.3 (tag object 8e23a2c8f07134b023aacaec1282588efe25e36d, commit fdef48e18b730cc217ac4e1aa8039f85b7368ddb).
 
 Exact excerpts (selected, noncontiguous):
 # Logic Pro MCP
