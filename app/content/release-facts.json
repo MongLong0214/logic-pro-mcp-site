@@ -10,7 +10,7 @@
     "getToday": "You can also use the pinned shell installer at the v3.20.2 tag (it needs the SHA256 from the release) or build from source.",
     "next": "Changes after 3.20.2 appear under Unreleased in the project CHANGELOG."
   },
-  "clientNote": "Claude Desktop is not a supported client.",
+  "clientNote": "Claude Desktop is supported: install the LogicProMCP.mcpb bundle from the release, or add the binary to claude_desktop_config.json, then grant the permissions to LogicProMCP itself.",
   "changes": [
     "Every Logic write that goes through the UI now refuses while a blocking dialog is open, not only transport, tracks and project (State C preflight_blocking_dialog; measured on Logic Pro 13.0 (7801), ko-KR, one host, with a Save As sheet open). Saga mixer writes are not covered yet.",
     "insert_plugin can use the fourth Audio FX slot on Logic Pro 13.0 (7801), accepts Pitch Correction as the slot shows it (PitchCor) and closes the editor an insert opened (ko-KR, one host, one fresh project; other locales not measured).",

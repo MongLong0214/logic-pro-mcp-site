@@ -74,7 +74,7 @@ Full parameter-level reference: ${productFacts.apiUrl}
 
 ## Permissions (macOS TCC)
 
-Logic Pro MCP runs as a child process of the MCP host application (Claude Code, Cursor, or VS Code; Claude Desktop is not a supported client). macOS ties Accessibility and Automation approval to that parent application, not to the \`LogicProMCP\` binary itself. Both Automation targets — Logic Pro and System Events — must be approved for the host application. Run \`LogicProMCP doctor\` after granting permissions to confirm each channel reports ready.
+Logic Pro MCP runs as a child process of the MCP host application (Claude Code, Claude Desktop, Cursor, or VS Code). Under Claude Code, Cursor and VS Code, macOS ties Accessibility and Automation approval to that parent application. Claude Desktop starts the server as its own principal, so the approvals belong to the \`LogicProMCP\` binary itself; \`LogicProMCP --request-permissions\` shows those prompts. Both Automation targets — Logic Pro and System Events — must be approved. Run \`LogicProMCP doctor\` after granting permissions to confirm each channel reports ready.
 
 ## Install
 
@@ -93,7 +93,7 @@ LogicProMCP doctor --profile core --client claude-code
 ## Installation guides
 
 - [Claude Code](${siteUrl}/install/claude-code)
-- [Claude Desktop (not a supported client)](${siteUrl}/install/claude-desktop)
+- [Claude Desktop](${siteUrl}/install/claude-desktop)
 - [Cursor](${siteUrl}/install/cursor)
 - [VS Code](${siteUrl}/install/vscode)
 
