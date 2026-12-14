@@ -47,7 +47,7 @@ LogicProMCP doctor --profile core --client claude-code
 ## Installation guides
 
 - [Claude Code](${siteUrl}/install/claude-code)
-- [Claude Desktop (not a supported client)](${siteUrl}/install/claude-desktop)
+- [Claude Desktop](${siteUrl}/install/claude-desktop)
 - [Cursor](${siteUrl}/install/cursor)
 - [VS Code](${siteUrl}/install/vscode)
 

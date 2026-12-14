@@ -31,14 +31,14 @@ type EvidenceSource = Pick<ClaimEvidence,
 
 const accessedAt = "2026-10-24T19:37:10Z";
 // Product-doc snapshots are re-taken on every release change; client docs keep their 90-day window.
-const productAccessedAt = "2026-12-08T05:15:43Z";
+const productAccessedAt = "2026-12-14T10:54:06Z";
 const taggedSetup = {
   sourceType: "tagged-source",
   sourceUrl: productFacts.setupUrl,
   sourceRef: `v${productFacts.version}:docs/SETUP.md#Install`,
   sourceHeading: "Install",
   evidenceFile: `docs/evidence/product-setup-v${productFacts.version}.txt`,
-  sourceSha256: "0f862d9601f6434c8704b3013018e01bd7d884890eb6be6acd7ee187896ed74b",
+  sourceSha256: "11a42ae620f88a5b0e4fd3e1903b137e64a07c5ad3be9f53ec52c15fb8c8a662",
   accessedAt: productAccessedAt,
   expiryPolicy: "on-release-change",
   expiresAt: null,
@@ -48,7 +48,7 @@ const taggedApi = {
   sourceType: "tagged-source", sourceUrl: productFacts.apiUrl,
   sourceRef: `v${productFacts.version}:docs/API.md#logic_midi`, sourceHeading: "logic_midi",
   evidenceFile: `docs/evidence/product-api-v${productFacts.version}.txt`,
-  sourceSha256: "c77ef7fe8e9e1daa7df94874f5e4ceec6a2a86811de0c8255df0203360967015",
+  sourceSha256: "43a899d2908ed5de7a867318b5520346446d98e2b3db676fc8e71553b255cdec",
   accessedAt: productAccessedAt, expiryPolicy: "on-release-change", expiresAt: null,
   sourceExcerpt: "Send-only success responses return an Honest Contract State B JSON envelope because CoreMIDI/MMC writes have no deterministic readback:",
 } as const satisfies EvidenceSource;
@@ -56,7 +56,7 @@ const taggedSecurity = {
   sourceType: "tagged-source", sourceUrl: productFacts.securityUrl,
   sourceRef: `v${productFacts.version}:SECURITY.md#Verified-plugin-apply-back-gate`, sourceHeading: "Verified plugin apply-back gate",
   evidenceFile: `docs/evidence/product-security-v${productFacts.version}.txt`,
-  sourceSha256: "2ec462eb8a1b547483f0934c51740d3c9551c39ce61b468a0c15dfbd2abefaec",
+  sourceSha256: "1e6c54b3198712948dc149919109ac4cd964a2ab7b39ca443fc75e0e41c2df8a",
   accessedAt: productAccessedAt, expiryPolicy: "on-release-change", expiresAt: null,
   sourceExcerpt: "State A is emitted only after post-write inventory readback observes the requested plugin at the requested slot.",
 } as const satisfies EvidenceSource;
@@ -65,7 +65,7 @@ const taggedReadme = {
   sourceRef: `v${productFacts.version}:README.md#logic-pro-mcp`,
   sourceHeading: "Logic Pro MCP",
   evidenceFile: `docs/evidence/product-readme-v${productFacts.version}.txt`,
-  sourceSha256: "5a9c1cc7a31fe62804eba41b75af7f7494899de845af8a875ab1f687e64f2ded",
+  sourceSha256: "824ca2842dfb598581c052389985d9b5e48edfa5859d0c9c3c76ca543aa1d510",
   accessedAt: productAccessedAt, expiryPolicy: "on-release-change", expiresAt: null,
   sourceExcerpt: "A local [Model Context Protocol](https://modelcontextprotocol.io) server that lets an MCP client",
 } as const satisfies EvidenceSource;
@@ -75,7 +75,7 @@ const taggedQualification = {
   sourceRef: `v${productFacts.version}:docs/qualification/NOT_QUALIFIED_ON_LOGIC13.md#Operations-not-qualified-on-Logic-Pro-13-0-7801`,
   sourceHeading: "Operations not qualified on Logic Pro 13.0 (7801)",
   evidenceFile: `docs/evidence/product-qualification-v${productFacts.version}.txt`,
-  sourceSha256: "9dd1c554c96db2d2b4133b0579e98b3bf7289c7bb0170def1b975f05ab870c50",
+  sourceSha256: "2047e7dbc7e4ec5fcf7539491a7f075be20274c020f18826b1b73cc3289ffe65",
   accessedAt: productAccessedAt, expiryPolicy: "on-release-change", expiresAt: null,
   sourceExcerpt: "Nothing listed here is reported as qualified.",
 } as const satisfies EvidenceSource;
@@ -183,9 +183,9 @@ const coreClaims = [
   claim({ key: "plugin-applyback", subject: "logic_plugins.state-a", exactText: "The verified response reports the expected project, target slot or parameter, and matching post-write observation.", source: taggedSecurity, surfaces: ["ui"], routes: ["/use-cases/mixer-automation"], scope: "logic_plugins", limitation: "Only supported stock-plugin parameters can produce verified writes." }),
   claim({ key: "logic13-qualification", subject: "logic13.qualification", exactText: productFacts.qualification, source: taggedQualification, surfaces: ["ui", "llms"], routes: ["/", "/llms.txt"], scope: "Logic Pro 13.0 live qualification", limitation: "Evidence from earlier Logic versions does not carry over to 13.0; unlisted operations are not claimed as qualified." }),
   claim({ key: "locale-measurement", subject: "locales.measurement", exactText: productFacts.locales, source: { ...taggedReadme, sourceRef: `v${productFacts.version}:README.md#locales`, sourceHeading: "Locales", sourceExcerpt: "the committed live evidence on 13.0 is bounded read-only `ko-KR` evidence" }, surfaces: ["ui"], routes: ["/"], scope: "UI language coverage", limitation: "Derived labels are Apple's own strings, a strong signal but not a live observation." }),
-  claim({ key: "binaries-unsigned", subject: "release.signing", exactText: "Release binaries are not Apple-signed or notarized, so a reinstalled binary may need its macOS grants again.", source: { ...taggedSecurity, sourceRef: `v${productFacts.version}:SECURITY.md#Deployment-security`, sourceHeading: "Deployment security", sourceExcerpt: "published without an Apple signing or notarization" }, surfaces: ["ui"], routes: ["/guides/logic-pro-mcp"], scope: "installation", limitation: "Grants belong to the launcher app and the exact binary." }),
+  claim({ key: "binaries-unsigned", subject: "release.signing", exactText: "Release binaries are signed with the project certificate under a fixed identifier but not notarized by Apple.", source: { ...taggedSecurity, sourceRef: `v${productFacts.version}:SECURITY.md#Deployment-security`, sourceHeading: "Deployment security", sourceExcerpt: "new versioned `Cellar` folder, needs a new grant. It is not an Apple Developer ID signature and releases are not notarized:" }, surfaces: ["ui"], routes: ["/guides/logic-pro-mcp"], scope: "installation", limitation: "Grants belong to the launcher app and the exact binary." }),
   claim({ key: "oss-program", subject: "program.claude-for-open-source", exactText: "Officially selected for Anthropic's Claude for Open Source program.", source: { ...taggedReadme, sourceRef: `v${productFacts.version}:README.md#selected-for-anthropic-s-claude-for-open-source-program`, sourceHeading: "Selected for Anthropic's Claude for Open Source program", sourceExcerpt: "Logic Pro MCP has been **officially selected for Anthropic's Claude for Open Source program**" }, surfaces: ["ui"], routes: ["/"], scope: "project recognition", limitation: "Program selection recognizes the open-source project; it is not an Apple or Logic Pro endorsement." }),
-  claim({ key: "bounce-boundary", subject: "logic_project.bounce.success", exactText: "Standalone bounce is unsupported; export_run is the automated export path. Unbound stem results remain State B; export_resume is limited to known-path artifacts.", source: { ...taggedApi, sourceRef: `v${productFacts.version}:docs/API.md#logic_project`, sourceHeading: "logic_project", sourceExcerpt: "Standalone `bounce` is unsupported: it terminates before opening UI because that route cannot finish an artifact unattended. The registered `export_run` workflow is the automated artifact-producing path." }, surfaces: ["ui"], routes: ["/use-cases/batch-export"], scope: "logic_project.bounce", limitation: "Export needs a destination that Logic's Export panel exposes." }),
+  claim({ key: "bounce-boundary", subject: "logic_project.bounce.success", exactText: "Standalone bounce writes PCM in the requested format and reports the format read from the written file's header; export_run remains the multi-project artifact path. Unbound stem results remain State B; export_resume is limited to known-path artifacts.", source: { ...taggedApi, sourceRef: `v${productFacts.version}:docs/API.md#logic_project`, sourceHeading: "logic_project", sourceExcerpt: "Standalone `bounce` writes PCM (wav, aiff or caf; 16, 24 or 32f bit; 44.1 to 192 kHz; project or cycle range) and reports the format read from the written file's header." }, surfaces: ["ui"], routes: ["/use-cases/batch-export"], scope: "logic_project.bounce", limitation: "Export needs a destination that Logic's Export panel exposes." }),
 ] as const;
 
 export const claimLedger = [...coreClaims, ...identityClaims, ...installClaims, ...workflowClaims] as const satisfies readonly ClaimEvidence[];
