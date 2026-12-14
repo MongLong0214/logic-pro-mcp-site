@@ -1,23 +1,22 @@
-Source URL: https://github.com/MongLong0214/logic-pro-mcp/blob/v3.20.3/README.md
-Source tag: v3.20.3
+Source URL: https://github.com/MongLong0214/logic-pro-mcp/blob/v3.21.0/README.md
+Source tag: v3.21.0
 Source path: README.md
 Source headings: Logic Pro MCP; Selected for Anthropic's Claude for Open Source program; At a Glance; Locales
-Accessed UTC: 2026-12-08T05:15:43Z
+Accessed UTC: 2026-12-14T10:54:06Z
 Expiry policy: on-release-change
-Original source SHA256: 3920f28224322e97ab07f62b7d91904825a386459d7a35f4a40ec18c60ca9d45
-Original Git blob SHA: faa7371b328815d6f0ee37ad890ed79762037423
-Snapshot note: taken from the published tag v3.20.3 (tag object 8e23a2c8f07134b023aacaec1282588efe25e36d, commit fdef48e18b730cc217ac4e1aa8039f85b7368ddb).
+Original source SHA256: 87972668ba33e30e3c632f9149850cccb336cc889459f172079d60a13640a907
+Original Git blob SHA: 890267756a7e6939511ea3e24db7e617e2411002
+Snapshot note: taken from the published tag v3.21.0 (tag object 6efd8a948ccedc5698b2b09769a05a2be0c2f764, commit 0825cf209e01df1ec84f2589741342e7500ab4cf).
 
 Exact excerpts (selected, noncontiguous):
 # Logic Pro MCP
 
-A local [Model Context Protocol](https://modelcontextprotocol.io) server that lets an MCP client (Claude Code, Cursor, Codex, VS Code and others) drive Logic Pro on macOS: transport, tracks, mixer, MIDI, plug-ins, navigation, project lifecycle and audio-file analysis. It talks to the client over stdio, and every write is checked against what Logic reports back.
+A local [Model Context Protocol](https://modelcontextprotocol.io) server that lets an MCP client (Claude Code, Claude Desktop, Cursor, Codex, VS Code and others) drive Logic Pro on macOS: transport, tracks, mixer, MIDI, plug-ins, navigation, project lifecycle and audio-file analysis. It talks to the client over stdio, and every write is checked against what Logic reports back.
 
 > ### 🏆 Selected for Anthropic's [Claude for Open Source](https://claude.com/contact-sales/claude-for-oss) program
 
 > Logic Pro MCP has been **officially selected for Anthropic's Claude for Open Source program** — recognition from the makers of Claude that this project is open-source work worth supporting. This server is built with Claude, for Claude-powered agents — and is now officially supported by the program.
 
-| Surface | All 10 tools, 19 resources, 12 templates; 138 registered operations |
 
 ## Locales
 

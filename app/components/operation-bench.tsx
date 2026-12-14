@@ -16,7 +16,7 @@ const workflows = [
   { name: "Deliver", number: "03", title: "The file is the result.", intent: "Audit the project, review an export plan, then inspect the audio files Logic writes.",
     tools: ["logic_project", "logic_audio"], read: "logic://system/operations", path: "/use-cases/batch-export",
     steps: ["Audit the project and destination.", "Review the export plan before running it.", "Run the guarded export with explicit confirmation.", "Inspect the produced audio artifacts."],
-    boundary: "Standalone bounce is unsupported; the guarded export is the automated path. A file in the destination does not establish who produced it or that an external MIDI instrument was audible." },
+    boundary: "Standalone bounce writes PCM and reads the format back from the file header; the guarded export is the multi-project path. A file in the destination does not establish who produced it or that an external MIDI instrument was audible." },
 ] as const;
 const outcomes = [
   { state: "A", name: "Confirmed", detail: "The supported write and its independent readback agree. Confirmation applies to that operation and target—not the whole session.", tone: "confirmed" },

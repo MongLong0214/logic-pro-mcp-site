@@ -1,12 +1,12 @@
-Source URL: https://github.com/MongLong0214/logic-pro-mcp/blob/v3.20.3/SECURITY.md
-Source tag: v3.20.3
+Source URL: https://github.com/MongLong0214/logic-pro-mcp/blob/v3.21.0/SECURITY.md
+Source tag: v3.21.0
 Source path: SECURITY.md
 Source headings: Verified plugin apply-back gate; Deployment security
-Accessed UTC: 2026-12-08T05:15:43Z
+Accessed UTC: 2026-12-14T10:54:06Z
 Expiry policy: on-release-change
-Original source SHA256: 8acee60c3d225bea31a9df5e18f69cb7a54e4e75bab6945b137e08d5f3a3a69e
-Original Git blob SHA: e78044066b62745de0e49d1c043ff0dcb19cdc5d
-Snapshot note: taken from the published tag v3.20.3 (tag object 8e23a2c8f07134b023aacaec1282588efe25e36d, commit fdef48e18b730cc217ac4e1aa8039f85b7368ddb).
+Original source SHA256: e57b9f982956bb2ad9d0c536a65e2866c995302f72172a53e60a59404e7c0dbf
+Original Git blob SHA: 13730026c33751e60e3a0e3c3054bd7a9e26588c
+Snapshot note: taken from the published tag v3.21.0 (tag object 6efd8a948ccedc5698b2b09769a05a2be0c2f764, commit 0825cf209e01df1ec84f2589741342e7500ab4cf).
 
 Exact excerpts (selected, noncontiguous):
 ### Verified plugin apply-back gate
@@ -27,7 +27,16 @@ Unknown plugin aliases, unsupported parameters, unreadable inventory, unanchored
 
 ## Deployment security
 
-Releases are built with Command Line Tools and published without an Apple signing or notarization
-step. The release workflow packages the exact release build, verifies the archive manifest, checks
+Releases are built with Command Line Tools. The release binary is signed with the project's own
+code-signing certificate (`Scripts/codesign-cert.pem`, a self-signed certificate; its private key
+exists only in the `LPM_CODESIGN_P12` repository secret and the maintainer's keychain) under the
+fixed identifier `com.monglong0214.logic-pro-mcp`, with the hardened runtime. Its designated
+requirement is therefore the same for every release, which keeps macOS privacy grants across
+upgrades as long as the binary stays at the same path (the Claude Desktop `.mcpb` install); macOS
+also records a command-line tool's grant with its path, so a Homebrew upgrade, which installs into a
+new versioned `Cellar` folder, needs a new grant. It is not an Apple Developer ID signature and releases are not notarized:
+Gatekeeper blocks a quarantined copy (one downloaded with a web browser), and Homebrew and the
+Claude Desktop `.mcpb` install leave none. `RELEASE-METADATA.json` records `signing` as read from
+the signature itself: `self-signed` or `adhoc` (a release built without the secret). The release workflow packages the exact release build, verifies the archive manifest, checks
 SHA256 again after artifact transfer, and installs the archive on supported macOS runners before
 publication.
