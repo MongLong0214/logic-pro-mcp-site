@@ -36,7 +36,7 @@ test("Given the production build, when the landing page renders, then product pr
   assert.doesNotMatch(html, /session-demo\.mp4/);
   assert.match(html, /Recording position/);
   assert.match(html, /logic:\/\/system\/operations/);
-  assert.match(html, /17 of 147 operations are live-qualified/);
+  assert.match(html, /19 of 152 operations are live-qualified/);
   assert.match(html, /Claude for Open Source program/);
   assert.match(html, /PUBLIC SURFACE/);
   assert.match(html, /Known limitations/);
