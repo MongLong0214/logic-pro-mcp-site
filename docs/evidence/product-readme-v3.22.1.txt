@@ -1,12 +1,12 @@
-Source URL: https://github.com/MongLong0214/logic-pro-mcp/blob/v3.21.0/README.md
-Source tag: v3.21.0
+Source URL: https://github.com/MongLong0214/logic-pro-mcp/blob/v3.22.1/README.md
+Source tag: v3.22.1
 Source path: README.md
 Source headings: Logic Pro MCP; Selected for Anthropic's Claude for Open Source program; At a Glance; Locales
-Accessed UTC: 2026-12-14T10:54:06Z
+Accessed UTC: 2026-12-22T06:15:31Z
 Expiry policy: on-release-change
-Original source SHA256: 87972668ba33e30e3c632f9149850cccb336cc889459f172079d60a13640a907
-Original Git blob SHA: 890267756a7e6939511ea3e24db7e617e2411002
-Snapshot note: taken from the published tag v3.21.0 (tag object 6efd8a948ccedc5698b2b09769a05a2be0c2f764, commit 0825cf209e01df1ec84f2589741342e7500ab4cf).
+Original source SHA256: 0755006b06a719d2443a33aade4393e8ff88a4b8112194db9dba5b76e0a697ba
+Original Git blob SHA: 7041b3608a3c4400b5788133b56b118e8848f64d
+Snapshot note: taken from the published tag v3.22.1 (tag object 465c0daf40b1a984bdc8fe96114ebbd89063ee2c, commit b9a78f73f2e996eacbc463bbda6873227ef24da4).
 
 Exact excerpts (selected, noncontiguous):
 # Logic Pro MCP
@@ -22,4 +22,4 @@ A local [Model Context Protocol](https://modelcontextprotocol.io) server that le
 
 The server tracks ten Logic UI languages: `en-US`, `ko-KR`, `ja-JP`, `de-DE`, `es-ES`, `fr-FR`, `it-IT`, `pt-BR`, `zh-CN`, `zh-TW`. UI-string matching lives in [docs/locale/ui-labels.json](docs/locale/ui-labels.json), the canon every locale-sensitive locator derives from. Each label records, per locale, whether it was `measured` from a live Logic window or `derived` from Apple's own string tables.
 
-Live measurement on Logic Pro 13.0 is in progress (PR #1590 adds the Logic version axis and `ko-KR`). Until it lands, the committed live evidence on 13.0 is bounded read-only `ko-KR` evidence, and the other locales currently rely on canon-derived labels: Apple's own string for that key, a strong signal but not a live observation. The roadmap ([docs/roadmap/README.md](docs/roadmap/README.md)) tracks per-feature locale campaigns.
+On Logic Pro 13.0, between 130 (`pt-BR`) and 178 (`ko-KR`) of the 284 labels are measured live in each locale; the rest are canon-derived labels: Apple's own string for that key, a strong signal but not a live observation. Track rename limits were measured in all ten locales (#1831). The roadmap ([docs/roadmap/README.md](docs/roadmap/README.md)) tracks per-feature locale campaigns.

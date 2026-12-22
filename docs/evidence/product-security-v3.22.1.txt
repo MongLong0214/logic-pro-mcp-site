@@ -1,12 +1,12 @@
-Source URL: https://github.com/MongLong0214/logic-pro-mcp/blob/v3.21.0/SECURITY.md
-Source tag: v3.21.0
+Source URL: https://github.com/MongLong0214/logic-pro-mcp/blob/v3.22.1/SECURITY.md
+Source tag: v3.22.1
 Source path: SECURITY.md
 Source headings: Verified plugin apply-back gate; Deployment security
-Accessed UTC: 2026-12-14T10:54:06Z
+Accessed UTC: 2026-12-22T06:15:31Z
 Expiry policy: on-release-change
 Original source SHA256: e57b9f982956bb2ad9d0c536a65e2866c995302f72172a53e60a59404e7c0dbf
 Original Git blob SHA: 13730026c33751e60e3a0e3c3054bd7a9e26588c
-Snapshot note: taken from the published tag v3.21.0 (tag object 6efd8a948ccedc5698b2b09769a05a2be0c2f764, commit 0825cf209e01df1ec84f2589741342e7500ab4cf).
+Snapshot note: taken from the published tag v3.22.1 (tag object 465c0daf40b1a984bdc8fe96114ebbd89063ee2c, commit b9a78f73f2e996eacbc463bbda6873227ef24da4).
 
 Exact excerpts (selected, noncontiguous):
 ### Verified plugin apply-back gate
