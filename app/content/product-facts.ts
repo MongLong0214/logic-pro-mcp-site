@@ -13,7 +13,7 @@ export const productFacts = {
   readmeUrl: `${githubUrl}/blob/${tag}/README.md`,
   apiUrl: `${githubUrl}/blob/${tag}/docs/API.md`,
   securityUrl: `${githubUrl}/blob/${tag}/SECURITY.md`,
-  changelogUrl: `${githubUrl}/blob/${tag}/CHANGELOG.md`,
+  changelogUrl: `${githubUrl}/blob/main/CHANGELOG.md`,
   requirements: "macOS 14+ for the server. Logic Pro 13.0 is the declared current version; the supported floor is 12.0.1, on a best-effort basis. Desktop Logic Pro is the qualified variant; Logic Pro Creator Studio can be targeted, but control of it has not been qualified.",
   qualification: "On Logic Pro 13.0 (build 7801), 19 of 152 operations are live-qualified; the other 133 are not, and each is listed with its reason.",
   qualificationUrl: `${githubUrl}/blob/${tag}/docs/qualification/NOT_QUALIFIED_ON_LOGIC13.md`,
