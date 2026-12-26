@@ -1,0 +1,93 @@
+Source URL: https://github.com/MongLong0214/logic-pro-mcp/releases/tag/v3.23.0
+Source tag: v3.23.0
+Source headings: What you can do now; Fixed; Changes to existing commands; Known limits; What was checked
+Accessed UTC: 2026-12-26T08:39:04Z
+Expiry policy: on-release-change
+Original source SHA256: 970354c1b63007da90239e71546413628cd6579aa099e6342db3400093d08d90
+Snapshot note: published release notes for tag object 4d172d0106f546363db1f8cd7257cb3b3eddae9a, commit 4b177933782e3f3f5edf38631e38cb8ba4e4158a.
+
+Exact excerpts (selected, noncontiguous):
+Verified on: Logic Pro 13.0 (7801), macOS 26.3 (25D125), release qualification of the tagged build on one Mac.
+Not verified: Logic Pro 12.x and earlier; control of Logic Pro in Apple Creator Studio; other macOS versions, including macOS 27.
+
+Preview a new track order, tidy a copy of your session and edit individual MIDI or Flex Pitch notes. Mixer levels now use the dB values you see in Logic.
+
+## What you can do now
+
+- Preview names, colours and stacks with `organize_plan`. Use `offline_edit` in `organize` mode to put the drums in a summing stack in a new copy.
+- Shape track automation in a closed project with `offline_edit`. Raise every section marked “Chorus” by 2 dB.
+- Edit part of a MIDI region with `offline_edit`. Soften just the hi-hats by lowering the velocity of one pitch.
+- Read saved Flex Pitch notes with `offline_read`. Use `offline_edit` to split a vocal note where the second syllable starts.
+- Import your own drum pattern with `logic_midi import_file`. Give the full path to a .mid or .midi file up to 10 MB.
+- Start an empty one-bar MIDI region on a software instrument track with `create_region`.
+- Use `record_sequence` to move a take to an empty target track without replacing your clipboard. Keep the track clear from bar 1 through the end of the take.
+- Put a second chord on beat 3 with `write_chord`. Check both chords and their starting beats with `read_chords`.
+- Sort by the names in the track headers with `sort_verified` and `criterion: "track_name"`. Supply the expected order and refresh your track references after a move.
+- Quantize selected regions in Logic 13 with `quantize`. It opens the Region inspector as needed, checks the grid and closes what it opened.
+- Preview a vocal send to a new return called “Plate” with `ensure_aux_bus_verified`. Check the bus before you approve it. Keep the receipt for `remove_aux_bus_verified`.
+- Check a plug-in’s side chain with `get_side_chain_verified`. Use `set_side_chain_verified` to feed the kick to the bass Compressor.
+- Ask `recommend_compressor` for settings based on a vocal take and the reasons for each suggestion.
+- With OSC set up, try a new threshold and release together with `apply_parameters_verified`. Use `undo_parameters_verified` to restore settings you haven’t adjusted since.
+- Choose a 24-bit mix bounce with `export_plan` and `export_run`.
+- For stems, choose One File per Track in Logic. Stem exports keep Logic’s Export settings and report what the panel showed.
+- Resume an interrupted stem export with `export_resume`. Check the files in the new `<project> stems` folder. The assistant can’t verify which file belongs to each track.
+
+## Fixed
+
+- With several tracks selected, you can change the level, pan, mute, solo, automation mode, sends, output or plug-ins of just the track you named, even after Undo. Creating or removing a return and making a track stack also use only the tracks you named. The assistant puts your track and region selection back. After Undo, or when you rename a track, only the named track may stay selected (#2008).
+- If you keep a modifier key held down, the assistant stops the change before Logic can apply it to every track. Release the key and try again (#2008).
+- After you undo a region edit, you can select its track even if the Inspector already shows it (#2008).
+- If a command times out with a menu open, it won’t choose a menu item later.
+- Reading a track’s output no longer fails now and then because Logic’s menu was still closing (#2017).
+- `import_file` and `record_sequence` can confirm a MIDI import even when the new regions are outside the visible part of the project (#1697).
+- A mute in `saga_execute` no longer fails with a false cancellation. If you do cancel a group of changes, the assistant checks the current step and tries to undo changes it verified (#2002).
+- On Logic 13, `inspect_session`, track sorting, MIDI export and note reading can use the full track list even with rows offscreen or no Hide button. Save first so Logic’s track order matches the file (#2003).
+- `export_track_midi` and `read_track_notes` wait for the first export folder and check the finished MIDI file even if the Save panel closes late (#2003).
+- Read events from one selected MIDI region even when other regions are offscreen. Timing and completeness remain unverified.
+- A tooltip under the pointer no longer counts as another window during MIDI export (#2007).
+- You can arm one track, mute, solo or work with a stack while the Mixer is hidden. This also works for `rename` and `set_automation`. The assistant shows it when needed and hides it again (#2004).
+- After a failed Mackie Control selection, you can select a track again without getting stuck on the old bank (#2004).
+- `audit` and `cleanup_plan` no longer count empty Mackie channels as extra tracks (#2005).
+- `inspect_session` shows the tracks it could match to Mixer strips and explains each missing match.
+- Switch projects without restarting the server. Read `logic://tracks` and `logic://mixer` again for fresh references (#1997).
+- You can turn off Auto Release and Auto Gain on every Compressor circuit, even as the first change over a new OSC connection (#1998).
+- With the Browser open, `get_regions` and `create_audio` skip the patch list when looking for tracks (#1999).
+- On Logic 13, `set_instrument` selects a patch in the Browser. `toggle_view` for the Library uses the Library button (#2000).
+- Bounce commands check that Logic has keyboard focus before sending panel keys (#2001).
+- A track search that runs out of time reports a timeout instead of saying the track is missing (#1967).
+- Track and master levels are checked against Logic’s faders. Pan moves to the nearest step (#1988).
+- Idle project checks skip unavailable details without repeatedly launching `osascript` (#1903).
+- A notification banner blocks only clicks directly under it.
+- Track creation checks the track list after a press, so an error from Logic won’t trigger a second track (#1991).
+
+## Changes to existing commands
+
+- Cancel `set_automation` before Logic chooses a mode to leave it unchanged. If the choice already went through, the assistant reports the mode it can read back.
+- Use `level_db` for track, master and send levels. Try `level_db: "-6.0"`. The old 0–1 values are refused. For a level between steps, you get both nearby choices.
+- `insert_plugin`, `remove_plugin` and `set_output_verified` count tracks in `logic://tracks`. For plug-ins on an Aux or Stereo Out, use its `mix_` reference.
+- Use `logic_plugins set_param_verified`. The old `set_plugin_param` command is disabled.
+- To change a region’s name, give `rename_region` permission with `replace_existing: true`. Otherwise it returns the current name and `slot_occupied`.
+- On Logic 13, stop playback and close Marker Text before naming markers. Existing marker notes are protected.
+- `create_marker` checks both neighbouring bars when the playhead is between them. Use `rename_marker` to change its name.
+- `goto_bar` and `goto_marker` can bring Logic forward. After a rewind or fast forward, correcting a small position error can briefly start and stop playback.
+- `set_tempo` requires one tempo event and accepts 5–990 BPM. For a song with tempo changes, use Logic’s Tempo List.
+- Give `save`, `close` and `bounce` a `path` or `project_ref`. Otherwise they use the last project opened or read in this session.
+- With unsaved changes, `close` and `quit` need `saving: "yes"` or `"no"`. Use `save_as` first to keep an unnamed project.
+- `scan_library` reads patch files on disk only. Use `list_library` to see up to 200 rows from the Browser.
+
+## Known limits
+
+- Loading a patch already selected in the Library onto another track is still unresolved (#2000).
+- With PostEvent denied, Accessibility can still read tracks and transport, press Play and Stop, and move faders. Simulated clicks and keystrokes are blocked. Mute and solo can return `post_event_denied` if they need a shortcut. This release hasn’t been verified on macOS 27.3 with Creator Studio (#1967).
+- With the Mixer in the All view, tracks and returns get no `mix_` reference, so verified sends and outputs are refused. Switch the Mixer to Tracks and run `inspect_session` again (#2012).
+- Flex Pitch edits require a region that Logic has already analysed with Flex Pitch and saved.
+- Most commands that use a Logic menu still finish after you cancel them. `set_automation` stops if you cancel before it chooses a mode (#2010).
+
+## What was checked
+
+On Logic Pro 13.0 (7801), 116 commands run one after another in a test project. For 89 of them the result is compared with what Logic itself shows. The other 27 are checked by their reply only. No run below had a failure.
+
+- English, Japanese and Spanish: all 116 on the release file.
+- Korean, German, French and Simplified Chinese: all 116 on the previous candidate. The release file differs from it only in how it waits for Logic’s output, input and send menus to close (#2017).
+- Italian, Brazilian Portuguese and Traditional Chinese: all 116 on an earlier build of this version. Besides the menu change, only a log line, the version number and dates differ.
+- In these seven languages, the 14 commands that read or change outputs, inputs, sends and returns, or inspect the session, ran again on the release file: 12 compared with Logic, 2 checked by their reply.

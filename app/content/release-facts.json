@@ -1,23 +1,25 @@
 {
-  "version": "3.22.1",
-  "releaseDate": "2026-12-22",
-  "releaseDateLabel": "December 22, 2026",
-  "factsAsOf": "2026-12-22",
+  "version": "3.23.0",
+  "releaseDate": "2026-12-26",
+  "releaseDateLabel": "December 26, 2026",
+  "factsAsOf": "2026-12-26",
   "measurementScope": "Logic Pro 13.0 (7801), macOS 26.3 (25D125), one Mac; not verified: Logic Pro 12.x and earlier, control of Logic Pro in Apple Creator Studio, other macOS versions including macOS 27",
   "distribution": {
-    "github": "GitHub release v3.22.1 (2026-12-22) is the Latest release.",
-    "packageManagers": "v3.22.1 is the published stable on Homebrew, the MCP registry and GitHub. brew install gives 3.22.1.",
-    "getToday": "You can also use the pinned shell installer at the v3.22.1 tag (it needs the SHA256 from the release), the one-click LogicProMCP.mcpb bundle for Claude Desktop, or build from source.",
-    "next": "Changes after 3.22.1 appear under Unreleased in the project CHANGELOG."
+    "github": "GitHub release v3.23.0 (2026-12-26) is the Latest release.",
+    "packageManagers": "v3.23.0 is the published stable on Homebrew, the MCP registry and GitHub. brew install gives 3.23.0.",
+    "getToday": "You can also use the pinned shell installer at the v3.23.0 tag (it needs the SHA256 from the release), the one-click LogicProMCP.mcpb bundle for Claude Desktop, or build from source.",
+    "next": "Changes after 3.23.0 appear under Unreleased in the project CHANGELOG."
   },
   "clientNote": "Claude Desktop is a supported client: open LogicProMCP.mcpb from the release, or point claude_desktop_config.json at the Homebrew binary, then run LogicProMCP --request-permissions once.",
   "changes": [
-    "Transport play/stop/record, cycle, metronome, track select/mute/solo/arm, volume, pan and position moves go through the MCU control surface first, so they need no click and work with Logic in the background (#1906, #1936).",
-    "Read and write plug-in parameters over the optional OSC surface, on any insert slot; confirmed live on one Compressor parameter (#1937, #1940).",
-    "Edit a closed `.logicx` project without opening Logic: regions (quantize, move, rename, duplicate), MIDI and WAV import, markers and tempo points, track name, colour, routing, sends, sort, create, duplicate and folder stacks, plug-in insert/replace/remove, and save-as, new-from-template and session repair (#1941, #1942, #1943).",
-    "Use Logic Pro Creator Studio as a target: `doctor` accepts a Creator-Studio-only Mac, and Logic is always addressed by bundle ID. Control of Creator Studio has not been qualified by us (#1964).",
-    "A write that times out no longer lands later. For tempo, volume, pan, mute, solo, arm and rename, nothing new is written after the deadline, and an operation that already started reports its own result (#1971).",
-    "Typing and shortcuts follow the current keyboard layout: `set_tempo 97` on AZERTY no longer sets 970, and mute/solo no longer open another command (#1944)."
+    "Preview names, colours and stacks with `organize_plan`. Use `offline_edit` in `organize` mode to put the drums in a summing stack in a new copy.",
+    "Edit part of a MIDI region with `offline_edit`. Soften just the hi-hats by lowering the velocity of one pitch.",
+    "Read saved Flex Pitch notes with `offline_read`. Use `offline_edit` to split a vocal note where the second syllable starts.",
+    "Resume an interrupted stem export with `export_resume`. Check the files in the new stems folder. The assistant can’t verify which file belongs to each track.",
+    "With several tracks selected, you can change the level, pan, mute, solo, automation mode, sends, output or plug-ins of just the track you named, even after Undo (#2008).",
+    "`export_track_midi` and `read_track_notes` wait for the first export folder and check the finished MIDI file even if the Save panel closes late (#2003).",
+    "Breaking change — use `level_db` for track, master and send levels. Try `level_db: \"-6.0\"`. The old 0–1 values are refused. For a level between steps, you get both nearby choices.",
+    "Use `logic_plugins set_param_verified`. The old `set_plugin_param` command is disabled."
   ],
-  "knownLimits": "Known limits in 3.22.1: On Logic Pro 13 the OSC route for insert bypass and for listing a track's plug-ins always refuses, so both run over Accessibility. Logic reports an empty insert slot as `--`, which the OSC route takes for a plug-in. The Accessibility result is verified as before. Channel EQ band writes and send levels over OSC have not been confirmed in a live session. After an OSC plug-in read that had to move to another track, the result is reported as unverified (State B). 3.22.1 does not check that the original track is selected again; the value read is not affected. These closed-project edits are covered by tests but were not checked in a live Logic session: sends, plug-in insert/replace/remove, save-as, new-from-template and session repair. Deleting a track is refused. Volume and pan can be refused right after a new project is created, while Logic is busy. Nothing is written in that case."
+  "knownLimits": "Known limits in 3.23.0: Loading a patch already selected in the Library onto another track is still unresolved (#2000). With PostEvent denied, Accessibility can still read tracks and transport, press Play and Stop, and move faders. Simulated clicks and keystrokes are blocked. Mute and solo can return `post_event_denied` if they need a shortcut. This release hasn’t been verified on macOS 27.3 with Creator Studio (#1967). With the Mixer in the All view, tracks and returns get no `mix_` reference, so verified sends and outputs are refused. Switch the Mixer to Tracks and run `inspect_session` again (#2012). Flex Pitch edits require a region that Logic has already analysed with Flex Pitch and saved. Most commands that use a Logic menu still finish after you cancel them. `set_automation` stops if you cancel before it chooses a mode (#2010)."
 }

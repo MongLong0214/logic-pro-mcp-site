@@ -13,6 +13,7 @@ Published release: [v${productFacts.version}](${githubUrl}/releases/tag/v${produ
 License: MIT
 Platform: ${productFacts.requirements}
 Qualification: ${productFacts.qualification}
+${productFacts.locales}
 Released: ${release.releaseDate}
 
 ## Distribution state (as of ${release.factsAsOf})

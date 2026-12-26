@@ -1,0 +1,74 @@
+Source URL: https://github.com/MongLong0214/logic-pro-mcp/blob/v3.23.0/docs/API.md
+Source tag: v3.23.0
+Source path: docs/API.md
+Source headings: API Reference; logic_plugins; logic_midi; logic_project; Release qualification; logic_mixer
+Accessed UTC: 2026-12-26T08:39:04Z
+Expiry policy: on-release-change
+Original source SHA256: 74a4fcbbf6d38814aa847ad9a94e648ce1595ef27bb83119d20abb6cb231bb9e
+Original Git blob SHA: 0c924b1ec3c86c20c5b8557ad8b8feb6c168fefd
+Snapshot note: taken from the published tag v3.23.0 (tag object 4d172d0106f546363db1f8cd7257cb3b3eddae9a, commit 4b177933782e3f3f5edf38631e38cb8ba4e4158a).
+
+Exact excerpts (selected, noncontiguous):
+# API Reference
+
+Current surface: Logic Pro MCP exposes 10 tools, 19 static resources, and 12 resource templates. What each release changed, including every breaking response shape, is in [CHANGELOG.md](../CHANGELOG.md); this page describes the surface, not its history.
+
+Use tools for actions. Use resources for state. Treat every mutating result as one of:
+
+- State A: confirmed success. The server wrote to Logic and independently read the result back.
+- State B: uncertain success. The server attempted the action but could not verify the result.
+- State C: hard failure. The action did not land and is safe to retry only when `retry_safe` says so.
+
+## Release qualification
+
+In schema 2 of `QUALIFICATION-SUMMARY.json`, `exercised` contains operation IDs credited by the live gate or a completed release recipe on the same executable. `gate` records the Swift verdicts, `recipes` records the runner's locale and per-operation results (null for an empty selection), and `not_qualified` lists the remaining operations. `tests_passed` separates release, debug and installed-host test IDs. A passing test alone grants no operation credit.
+
+`set_send_level_verified` takes `{target_ref: mix_…, project_ref?: prj_…, ordinal: Int >= 0, level_db: String, expected_current: String}`. Both levels are written as Logic writes them, such as `-6.0` or `-∞`. The send's own level knob is moved until Logic shows the requested level; a level the knob has no step for is refused with the two next to it in `neighbouring_levels`, and nothing has moved. The knob goes from -95.0 to 6.0: 2 dB per step up to -49, 1 to -6 and 0.1 above, with `-∞` below. Nothing is clicked, typed or focused, and other sends are not touched. A send whose knob cannot be told from its neighbours' is refused. Each `logic://mixer` send slot with a readable level includes `level_db` alongside the original `level_description` and, when available, `level_raw`. Use `level_db` for `expected_current`. A raw knob position alone cannot supply dB. Both `set_send_level_verified` and `ensure_aux_bus_verified` refuse `value`, `volume` or `level` before any write, even alongside `level_db`. The unexposed `set_send` points to the verified command. For example, with an occupied silent send, use `{"target_ref":"mix_…","ordinal":0,"level_db":"-6.0","expected_current":"-∞"}`.
+
+`set_volume` and `set_master_volume` take `level_db`, in dB as Logic writes it: `{"track": 0, "level_db": "-6.0"}`; a number is accepted too, and `"-∞"` is silence. They move the fader itself, ten steps or one step at a time, until Logic shows that level, and State A means it does. `set_volume` moves the track header's fader, or with a `mix_` reference that strip's; `set_master_volume` moves the fader of the Master strip, which the Mixer has to show. Logic's faders go from -95.0 to 6.0 dB: 5 dB per step up to -60, 2 to -42, 1 to -30, 0.5 to -18, 0.2 to -6 and 0.1 above, with `-∞` below. A level between two steps is State C `invalid_params` with both of them in `neighbouring_levels`, and nothing has moved. The 0 to 1 `value` or `volume` of earlier versions is refused, with nothing moved and the new form in the hint.
+
+### `logic_plugins`
+
+This is the stock-plugin inventory, parameter-read and verified apply-back surface.
+
+For every `logic_plugins` command, `track` is the zero-based Arrange track-header index, not the Mixer strip ordinal. `get_inventory` reports the observed `track_name` and `mixer_strip_index`; the latter is a read-only diagnostic, not a mutation selector. Aux strips can make these indices differ: if Bass is Arrange track 9 and Mixer strip 11, use `track: 9` for inventory and writes. Clients that previously compensated for the indexing bug by passing 11 must switch to 9. A `plugin_insert_ref` binds the observed Arrange identity, physical insert slot and occupied plugin identity (or a verified empty slot), rather than the Mixer ordinal; unreadable or incomplete inventory does not issue usable insert references.
+
+Flow:
+
+1. `get_inventory` reads the target track's plugin insert slots.
+2. `insert_verified` inserts an allowlisted stock plugin into an explicit physical slot and verifies post-write inventory.
+3. `logic_plugins.set_param_verified` writes a supported parameter and verifies readback.
+
+`set_param_verified` and `get_param_verified` take the same units for one parameter, for example `{"param":"ratio","value":4.1,"unit":":1"}`. Compressor threshold in dB needs `unit: "dB"`; without it the older percentage applies.
+
+- `logic_mixer.set_plugin_param` always refuses: it could not say which parameter it moved. Use `logic_plugins.set_param_verified`.
+
+`export_track_midi` requires `{ project_ref, target_ref, path }`, where `path` is a new absolute `.mid` destination. `read_track_notes` requires `{ project_ref, target_ref }` and retains no caller file. Obtain current references from `logic_project.inspect_session` with `scope: "whole_project"` and `domains: ["tracks"]`; incomplete/hidden populations, duplicate names, stale bindings and unsupported MIDI layouts are refused. Neither command accepts selection, indices or `port` as a target.
+
+Both commands use Logic's native whole-project MIDI export, then retain the conductor and all chunks whose sole instrument-name event matches the target and precedes every channel/SysEx event. A project with a single MIDI track exports as format 0; that one chunk is accepted under the same instrument-name rule and returned unchanged. Logic can also write several leading unnamed, metadata-only conductor chunks; all of them are kept with the target's chunks, in file order. A region's initial offset can precede its metadata; those original tick deltas and other MIDI events are not rewritten. Responses report notes in exported-file ticks (`ppq`, `start_tick`, `end_tick`, `duration_ticks`), observed tempo/meter events and explicit `project_timeline_mapping: "unproven"` / `import_comparison: "not_performed"`. They do not prove authored-file import equivalence or original region edit semantics. The provider does not change selection or Cycle; the Save panel's last-used folder preference is not restored. UI/export failures report no verified result and may require checking panel cleanup before retrying. Existing destination files are never overwritten.
+
+Send-only success responses return an Honest Contract State B JSON envelope because CoreMIDI/MMC writes have no deterministic readback:
+
+Common commands: `new`, `open`, `save`, `save_as`, `close`, `bounce`, `is_running`, `launch`, `quit`, `get_regions`, `export_plan`, `export_run`, `export_resume`, `audit`, `cleanup_plan`, `inspect_session`, `plan_session_repair`, `apply_session_repair`, `cleanup_apply`, `organize_plan`, `offline_read`, `offline_edit`.
+
+Destructive or file-writing paths require confirmation. `save_as` verifies the resulting `.logicx` package. `audit` marks GM Device / External MIDI tracks with MIDI regions as `external_midi_regions_bounce_risk` export blockers. `bounce` writes PCM (wav, aiff or caf; 16, 24 or 32f bit; 44.1 to 192 kHz; project or cycle range) and reports the format read from the written file's header. `overwrite` is `refuse` (default; refused before any dialog opens when the file exists), `replace`, or `unique` (`<filename> 2`). `export_plan` is read-only.
+
+`bounce`, `export_run` and `export_resume` go through Logic's own Bounce and Export panels, for the project with the given path. Right before the one press the panel's project, whole folder and name are read back; if one differs or does not read, the panel is closed and the answer is State C with nothing sent. Only a panel that this call opened is filled, pressed or cancelled. When another dialog is open beside it, such as your own Save As, nothing is pressed (`dialog_beside`) and the answer names both. `settings` in the answer holds what the panel showed: type, bit depth, sample rate, range, playing time, and every other control under Logic's own label. `export_run` takes `bit_depth`, `sample_rate` and `range`; what is not named stays as Logic has it. An existing file is never replaced, except by `bounce` with `overwrite: "replace"`.
+
+A bounce is written into the destination as `lpmcp-bounce-<id>`, with a `.json` record of what was asked, the settings and the state of the project, and gets its name when it is complete. Stems go into a new folder there, `<project> stems`; the answer names it. Logic opens its next panel on the folder it wrote into, so that is the one you named. If the folder cannot be written, or the volume cannot rename without the risk of replacing another file, the answer says so. If a call gets no answer, call again, with the same command or `export_resume`:
+
+| What the next call finds | What it does |
+|---|---|
+| Logic still exports | State B `still_exporting`; nothing is started |
+| No file, sent less than 30 s ago | State B `sent_moments_ago`, with the seconds to wait; nothing is started |
+| The file, complete, with the asked settings, project unchanged since | takes it (`recovered: true`), State A |
+| No file later than that, and Logic is idle | exports |
+| Anything else: a short or growing file, other settings, unsaved changes, a project saved since, no record | State B with the reason and `unfinished`, what to remove to export again; nothing is started, renamed or replaced |
+
+A `range` can switch Logic's Cycle. It is put back once Logic is idle. While it is not, the answer has `cycle_restored: false` and `cycle_before` (`on` or `off`), and the next call for the same file puts it back; until then a small `.json` record can stay beside it.
+
+A stem export itself makes Logic mark the project as changed. Finished stems are therefore taken also while the project shows unsaved changes, and hold the project as it was at the export; a save in between still ends in State B.
+
+Complete means: Logic no longer exports, the size holds still, the header is whole, and the file is not shorter than the range.
+
+The `stem` form refuses unless exactly one currently scanned project has a fresh, project-coherent complete region inventory proving its populated tracks and `output_root` is an existing readable directory without top-level audio files (`wav`, `wave`, `aif`, `aiff`, `aifc`, `m4a`, `mp3`). Logic names the files; there is one result per populated track and, as no rule binds a file to its track, it stays State B with the files listed. `skip_existing` refuses stems.

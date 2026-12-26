@@ -11,6 +11,7 @@ Published release: [v${productFacts.version}](${githubUrl}/releases/tag/v${produ
 License: MIT
 Platform: ${productFacts.requirements}
 Qualification: ${productFacts.qualification}
+${productFacts.locales}
 Released: ${productFacts.release.releaseDate}
 Distribution (as of ${productFacts.release.factsAsOf}): ${productFacts.release.distribution.github} ${productFacts.release.distribution.packageManagers} ${productFacts.release.distribution.getToday}
 ${productFacts.release.clientNote}
@@ -74,7 +75,7 @@ Full parameter-level reference: ${productFacts.apiUrl}
 
 ## Permissions (macOS TCC)
 
-Logic Pro MCP runs as a child process of the MCP host application (Claude Desktop, Claude Code, Cursor, or VS Code). macOS ties Accessibility and Automation approval to that parent application, not to the \`LogicProMCP\` binary itself. Both Automation targets — Logic Pro and System Events — must be approved for the host application. Run \`LogicProMCP doctor\` after granting permissions to confirm each channel reports ready.
+${productFacts.permissionGuide}
 
 ## Install
 
