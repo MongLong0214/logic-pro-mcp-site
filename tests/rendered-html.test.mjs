@@ -36,7 +36,7 @@ test("Given the production build, when the landing page renders, then product pr
   assert.doesNotMatch(html, /session-demo\.mp4/);
   assert.match(html, /Recording position/);
   assert.match(html, /logic:\/\/system\/operations/);
-  assert.match(html, /19 of 152 operations are live-qualified/);
+  assert.match(html, /39 of 160 operations are live-qualified/);
   assert.match(html, /Claude for Open Source program/);
   assert.match(html, /PUBLIC SURFACE/);
   assert.match(html, /Known limitations/);
@@ -174,9 +174,14 @@ test("Given release-facts.json, when the landing page and llms.txt render, then 
   const home = flat(await (await render("/")).text());
   const llms = flat(await (await render("/llms.txt")).text());
   assert.match(releaseFacts.version, /^\d+\.\d+\.\d+$/);
+  assert.ok([7, 8].includes(releaseFacts.changes.length));
+  assert.ok(releaseFacts.changes.every((change) => change.length <= 240));
   for (const surface of [home, llms]) {
+    assert.match(surface, /English, Japanese and Spanish: all 116 on the release file/);
+    assert.match(surface, /In these seven languages, the 14 commands .* ran again on the release file/);
+    assert.match(surface, /For 89 of them .* The other 27 are checked by their reply only/);
     assert.ok(surface.includes(`v${releaseFacts.version}`));
-    for (const text of [releaseFacts.distribution.github, releaseFacts.distribution.packageManagers, releaseFacts.distribution.getToday, releaseFacts.clientNote, ...releaseFacts.changes]) {
+    for (const text of [releaseFacts.distribution.github, releaseFacts.distribution.packageManagers, releaseFacts.distribution.getToday, releaseFacts.clientNote, releaseFacts.knownLimits, ...releaseFacts.changes]) {
       assert.ok(surface.includes(flat(text)), `missing from rendered output: ${text.slice(0, 60)}`);
     }
   }

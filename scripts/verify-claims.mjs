@@ -7,7 +7,7 @@ import { productFacts } from "../app/content/product-facts.ts";
 import { pageRecords, routePaths } from "../app/content/page-records.ts";
 
 const root = new URL("../", import.meta.url);
-const routeSet = new Set(["/", "/llms.txt", ...routePaths]);
+const routeSet = new Set(["/", "/llms.txt", "/llms-full.txt", ...routePaths]);
 const sha256 = /^[a-f0-9]{64}$/;
 const accessedUtc = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
 const today = Date.now();
@@ -28,7 +28,7 @@ async function render(pathname) {
 }
 
 function surfacesFor(pathname, body) {
-  if (pathname === "/llms.txt") return { llms: normalize(body) };
+  if (pathname === "/llms.txt" || pathname === "/llms-full.txt") return { llms: normalize(body) };
   const head = body.match(/<head>([\s\S]*?)<\/head>/i)?.[1] ?? "";
   const jsonLd = [...body.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/gi)]
     .map((match) => JSON.stringify(JSON.parse(match[1]))).join(" ");
@@ -65,10 +65,15 @@ for (const claim of claimLedger) {
   assert.ok(Date.parse(claim.accessedAt) <= today, `${claim.key}: access cannot be in the future`);
   assert.ok(claim.sourceUrl.startsWith("https://"), `${claim.key}: source URL must use HTTPS`);
 
-  if (claim.sourceType === "tagged-source") {
+  if (claim.sourceType === "tagged-source" || claim.sourceType === "release-notes") {
     assert.equal(claim.expiryPolicy, "on-release-change", `${claim.key}: product evidence expires on release change`);
     assert.equal(claim.expiresAt, null, `${claim.key}: release-pinned evidence has no time expiry`);
-    taggedPathAndHeading(claim);
+    if (claim.sourceType === "release-notes") {
+      assert.equal(claim.sourceUrl, `${productFacts.githubUrl}/releases/tag/v${productFacts.version}`);
+      assert.equal(claim.sourceRef, `${claim.sourceUrl}#${claim.sourceHeading.toLowerCase().replaceAll(" ", "-")}`);
+    } else {
+      taggedPathAndHeading(claim);
+    }
   } else {
     assert.equal(claim.expiryPolicy, "90-days", `${claim.key}: official docs use 90-day expiry`);
     assert.equal(Date.parse(claim.expiresAt) - Date.parse(claim.accessedAt), 90 * 24 * 60 * 60 * 1000, `${claim.key}: official docs expiry must follow its access date by 90 days`);
