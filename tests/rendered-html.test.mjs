@@ -174,15 +174,30 @@ test("Given release-facts.json, when the landing page and llms.txt render, then 
   const home = flat(await (await render("/")).text());
   const llms = flat(await (await render("/llms.txt")).text());
   assert.match(releaseFacts.version, /^\d+\.\d+\.\d+$/);
-  assert.ok([7, 8].includes(releaseFacts.changes.length));
+  assert.equal(releaseFacts.changes.length, 8);
+  assert.equal(releaseFacts.ko.changes.length, releaseFacts.changes.length);
+  assert.ok(home.includes(flat(releaseFacts.ko.locales)));
+  assert.match(home, /3\.23\.1 릴리스 빌드는 한 언어로 확인했습니다/);
+  assert.match(releaseFacts.binarySha256, /^[a-f0-9]{64}$/i);
+  const full = flat(await (await render("/llms-full.txt")).text());
+  for (const surface of [home, llms, full]) {
+    assert.match(surface, /3\.23\.1 release build was checked in one language. The full ten-language run was for 3\.23\.0/);
+    assert.ok(surface.includes(releaseFacts.binarySha256));
+  }
   assert.ok(releaseFacts.changes.every((change) => change.length <= 240));
-  for (const surface of [home, llms]) {
-    assert.match(surface, /English, Japanese and Spanish: all 116 on the release file/);
-    assert.match(surface, /In these seven languages, the 14 commands .* ran again on the release file/);
-    assert.match(surface, /For 89 of them .* The other 27 are checked by their reply only/);
+  for (const surface of [home, llms, full]) {
     assert.ok(surface.includes(`v${releaseFacts.version}`));
-    for (const text of [releaseFacts.distribution.github, releaseFacts.distribution.packageManagers, releaseFacts.distribution.getToday, releaseFacts.clientNote, releaseFacts.knownLimits, ...releaseFacts.changes]) {
+    for (const text of [releaseFacts.distribution.github, releaseFacts.distribution.packageManagers, releaseFacts.distribution.getToday, releaseFacts.clientNote]) {
       assert.ok(surface.includes(flat(text)), `missing from rendered output: ${text.slice(0, 60)}`);
+    }
+    for (const [notes, title] of [[releaseFacts, "New in 3.23.0"], [releaseFacts.ko, "3.23.0의 새로운 기능"]]) {
+      let offset = 0;
+      for (const text of [notes.fix, notes.affected, title, ...notes.changes, notes.knownLimits, notes.measurementScope]) {
+        const position = surface.indexOf(flat(text), offset);
+        assert.ok(position >= 0, `missing or out of order: ${text.slice(0, 60)}`);
+        offset = position + flat(text).length;
+      }
+      for (const issue of [2000, 1967, 2012, 2010, 2026]) assert.ok(notes.knownLimits.includes(`#${issue}`));
     }
   }
   assert.ok(home.includes(releaseFacts.releaseDateLabel));

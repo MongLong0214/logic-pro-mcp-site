@@ -1,0 +1,42 @@
+Source URL: https://github.com/MongLong0214/logic-pro-mcp/releases/tag/v3.23.1
+Source tag: v3.23.1
+Source headings: Who is affected; What happens now; Known, not new; How it was checked
+Accessed UTC: 2026-12-27T04:28:45Z
+Expiry policy: on-release-change
+Snapshot note: supplied release notes for commit f544e0bae31464229e63765f62baa046031e0375 with a replaceable LogicProMCP binary SHA-256.
+
+# Logic Pro MCP v3.23.1
+
+A fix for `offline_edit` with `owned: true`. Update if you use it: in 3.22.0 and 3.23.0 it could overwrite work saved into the project while the edit was being checked.
+
+## Who is affected
+
+`owned: true` edits a project that `offline_edit` made for you earlier, instead of making a new copy. If you give a `destination`, which is the usual way, your source project was never written to and nothing changes for you.
+
+In 3.22.0 and 3.23.0 the edit went straight into the project. Logic then opened, saved and closed it twice as a check, and a failed check put the backup back. Anything else saved into the same project in those seconds was lost.
+
+## What happens now
+
+- The edit is made and checked in a copy beside your project. Your project is not touched until the check has passed.
+- The copy and your project then change places in one step. Your previous project stays beside it as the backup. Nothing is deleted.
+- If your project changed in the meantime, it stays as you saved it. The edit is refused, and the answer tells you where the edited copy is.
+- On a disk that cannot swap two folders in one step, such as ExFAT, `owned: true` now leaves your project alone and gives you the finished copy.
+
+`offline_edit` also refuses a project whose alternative or `ProjectData` is a link into another project. Before, it wrote through the link.
+
+## Known, not new
+
+With Logic in English and a narrow Mixer, the type buttons (Audio, Inst, Aux and so on) fold into a menu this version cannot read. `rename`, `mute`, `solo` and `arm` then refuse and change nothing. Close the list pane on the right or widen the window. 3.24.0 reads the folded menu (#2026).
+
+## How it was checked
+
+Verified on: Logic Pro 13.0 (7801), macOS 26.3 (25D125), release qualification of the tagged build on one Mac.
+Not verified: Logic Pro 12.x and earlier; control of Logic Pro in Apple Creator Studio; other macOS versions, including macOS 27; the ten interface languages again, whose full run is that of 3.23.0.
+
+On Logic Pro 13.0 with throw-away projects, the same steps for both versions. Work saved into the project at four moments during the check was gone every time with 3.23.0 and still in place every time with 3.23.1. An ordinary edit, an open project, an interrupted check, an imported WAV and an ExFAT disk were checked as well.
+
+3.22.0 has the same code. It was not run for this comparison.
+
+The release check of the tagged build ran in one language. The full run in ten languages is that of 3.23.0; this version changes no Logic menu, window or label handling.
+
+SHA-256 of `LogicProMCP`: `007e1a17f6c258ea5b28ada9504a707f704c49505d47096735fad82d41b92458`

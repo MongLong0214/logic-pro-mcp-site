@@ -1,5 +1,5 @@
 import { githubUrl, siteUrl } from "../site-config";
-import { productFacts } from "../content/product-facts";
+import { productFacts, releaseNotesMarkdown } from "../content/product-facts";
 
 const release = productFacts.release;
 
@@ -14,6 +14,7 @@ License: MIT
 Platform: ${productFacts.requirements}
 Qualification: ${productFacts.qualification}
 ${productFacts.locales}
+LogicProMCP SHA-256: ${productFacts.release.binarySha256}
 Released: ${release.releaseDate}
 
 ## Distribution state (as of ${release.factsAsOf})
@@ -23,11 +24,7 @@ ${release.distribution.packageManagers}
 ${release.distribution.getToday}
 ${release.clientNote}
 
-## What changed in ${productFacts.version} (${release.measurementScope})
-
-${release.changes.map((change) => `- ${change}`).join("\n")}
-
-${release.knownLimits}
+${releaseNotesMarkdown()}
 
 ## Install
 

@@ -69,8 +69,10 @@ for (const claim of claimLedger) {
     assert.equal(claim.expiryPolicy, "on-release-change", `${claim.key}: product evidence expires on release change`);
     assert.equal(claim.expiresAt, null, `${claim.key}: release-pinned evidence has no time expiry`);
     if (claim.sourceType === "release-notes") {
-      assert.equal(claim.sourceUrl, `${productFacts.githubUrl}/releases/tag/v${productFacts.version}`);
-      assert.equal(claim.sourceRef, `${claim.sourceUrl}#${claim.sourceHeading.toLowerCase().replaceAll(" ", "-")}`);
+      const version = /^release-(ko-)?change-\d+$/.test(claim.key) ? "3.23.0" : productFacts.version;
+      assert.equal(claim.sourceUrl, `${productFacts.githubUrl}/releases/tag/v${version}`);
+      assert.equal(claim.evidenceFile, `docs/evidence/product-release-v${version}.txt`);
+      assert.equal(claim.sourceRef, `${claim.sourceUrl}#${claim.sourceHeading.toLowerCase().replace(/[^a-z0-9 ]/g, "").replaceAll(" ", "-")}`);
     } else {
       taggedPathAndHeading(claim);
     }
@@ -85,13 +87,26 @@ for (const claim of claimLedger) {
   if (!evidence) {
     const bytes = await readFile(new URL(claim.evidenceFile, root));
     evidence = bytes.toString("utf8");
-    assert.equal(createHash("sha256").update(bytes).digest("hex"), claim.sourceSha256, `${claim.key}: evidence hash mismatch`);
+    let pinned = evidence;
+    if (claim.evidenceFile === "docs/evidence/product-release-v3.23.1.txt") {
+      const binary = productFacts.release.binarySha256;
+      assert.match(binary, /^[a-f0-9]{64}$/i);
+      const label = "SHA-256 of `LogicProMCP`: `";
+      assert.ok(evidence.includes(label + binary + "`"), "binary SHA-256 differs from the release notes");
+      pinned = evidence.replace(label + binary, label);
+    }
+    assert.equal(createHash("sha256").update(pinned).digest("hex"), claim.sourceSha256, `${claim.key}: evidence hash mismatch`);
     evidenceCache.set(claim.evidenceFile, evidence);
   }
   assert.ok(evidence.includes(`Source URL: ${claim.sourceUrl}`), `${claim.key}: evidence lacks exact source URL`);
   assert.ok(evidence.includes(`Accessed UTC: ${claim.accessedAt}`), `${claim.key}: evidence lacks access UTC`);
   assert.ok(normalize(evidence).includes(normalize(claim.sourceExcerpt)), `${claim.key}: evidence lacks exact primary-source excerpt`);
   assert.ok(normalize(evidence).toLowerCase().includes(normalize(claim.sourceHeading).toLowerCase()), `${claim.key}: evidence lacks source heading`);
+
+  if (claim.sourceType === "release-notes") {
+    const section = evidence.split(`## ${claim.sourceHeading}\n`)[1]?.split("\n## ")[0];
+    assert.ok(section && normalize(section).includes(normalize(claim.sourceExcerpt)), `${claim.key}: excerpt outside release section`);
+  }
 
   const previous = subjects.get(claim.subject);
   assert.ok(previous === undefined || previous === claim.value, `${claim.key}: contradictory value for ${claim.subject}`);

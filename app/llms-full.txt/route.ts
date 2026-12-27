@@ -1,5 +1,5 @@
 import { githubUrl, siteUrl } from "../site-config";
-import { productFacts } from "../content/product-facts";
+import { productFacts, releaseNotesMarkdown } from "../content/product-facts";
 
 const content = `# Logic Pro MCP — Full Reference
 
@@ -12,9 +12,12 @@ License: MIT
 Platform: ${productFacts.requirements}
 Qualification: ${productFacts.qualification}
 ${productFacts.locales}
+LogicProMCP SHA-256: ${productFacts.release.binarySha256}
 Released: ${productFacts.release.releaseDate}
 Distribution (as of ${productFacts.release.factsAsOf}): ${productFacts.release.distribution.github} ${productFacts.release.distribution.packageManagers} ${productFacts.release.distribution.getToday}
 ${productFacts.release.clientNote}
+
+${releaseNotesMarkdown()}
 
 ## What this is
 
