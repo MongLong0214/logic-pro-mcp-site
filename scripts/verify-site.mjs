@@ -14,7 +14,7 @@ const policy = JSON.parse(policyText);
 for (const pathname of ["/install/claude-code", "/install/claude-desktop", "/install/cursor", "/install/vscode", "/guides/logic-pro-mcp", "/guides/control-logic-pro-with-claude", "/use-cases/compose-midi", "/use-cases/mixer-automation", "/use-cases/batch-export"]) {
   assert.match(routes, new RegExp(pathname.replaceAll("/", "\\/")));
 }
-for (const field of ["sourceSha256", "observedAt", "expiresAt", "limitation", "owner"]) assert.match(claims, new RegExp(field));
+for (const field of ["sourceSha256", "accessedAt", "expiresAt", "limitation", "owner"]) assert.match(claims, new RegExp(field));
 for (const forbidden of ["fetch(", "localStorage", "sessionStorage", "document.cookie", "navigator.sendBeacon"]) assert.doesNotMatch(analytics, new RegExp(forbidden.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
 assert.match(analytics, /NOT_CONFIGURED/);
 for (const [header, value] of Object.entries(policy)) {

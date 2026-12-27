@@ -31,14 +31,14 @@ type EvidenceSource = Pick<ClaimEvidence,
 
 const accessedAt = "2026-10-24T19:37:10Z";
 // Product-doc snapshots are re-taken on every release change; client docs keep their 90-day window.
-const productAccessedAt = "2026-12-26T08:39:04Z";
+const productAccessedAt = "2026-12-27T04:28:45Z";
 const taggedSetup = {
   sourceType: "tagged-source",
   sourceUrl: productFacts.setupUrl,
   sourceRef: `v${productFacts.version}:docs/SETUP.md#Install`,
   sourceHeading: "Install",
   evidenceFile: `docs/evidence/product-setup-v${productFacts.version}.txt`,
-  sourceSha256: "2fee10a32ae42f058b5cb3349c42a3de5bafa4cfba8c69d22835b72ae38065bb",
+  sourceSha256: "636ff20085b79809b4a17138e0b5318078299c925b76eac4248504b9f8c1879a",
   accessedAt: productAccessedAt,
   expiryPolicy: "on-release-change",
   expiresAt: null,
@@ -48,7 +48,7 @@ const taggedApi = {
   sourceType: "tagged-source", sourceUrl: productFacts.apiUrl,
   sourceRef: `v${productFacts.version}:docs/API.md#logic_midi`, sourceHeading: "logic_midi",
   evidenceFile: `docs/evidence/product-api-v${productFacts.version}.txt`,
-  sourceSha256: "beaff251b921ab117107d5408fe13c7ebb1f1939a120b08284a0b2ba52f8200f",
+  sourceSha256: "6ffef9555c83dcd59013dadc7ae29946840c4307489114461adf85fff66503b3",
   accessedAt: productAccessedAt, expiryPolicy: "on-release-change", expiresAt: null,
   sourceExcerpt: "Send-only success responses return an Honest Contract State B JSON envelope because CoreMIDI/MMC writes have no deterministic readback:",
 } as const satisfies EvidenceSource;
@@ -56,7 +56,7 @@ const taggedSecurity = {
   sourceType: "tagged-source", sourceUrl: productFacts.securityUrl,
   sourceRef: `v${productFacts.version}:SECURITY.md#Verified-plugin-apply-back-gate`, sourceHeading: "Verified plugin apply-back gate",
   evidenceFile: `docs/evidence/product-security-v${productFacts.version}.txt`,
-  sourceSha256: "fc5cdce7e0660898fa320d0cd7dd1ddc892e276f93c309c72bd4f09ef35a97a4",
+  sourceSha256: "3f5fa78ffe621fbca1350fffa5decabb59b84981793c2081254443c41281cf74",
   accessedAt: productAccessedAt, expiryPolicy: "on-release-change", expiresAt: null,
   sourceExcerpt: "State A is emitted only after post-write inventory readback observes the requested plugin at the requested slot.",
 } as const satisfies EvidenceSource;
@@ -65,7 +65,7 @@ const taggedReadme = {
   sourceRef: `v${productFacts.version}:README.md#logic-pro-mcp`,
   sourceHeading: "Logic Pro MCP",
   evidenceFile: `docs/evidence/product-readme-v${productFacts.version}.txt`,
-  sourceSha256: "de13969f654983927b2222da32bf7390f52161109791b364c9674fd08ddf9e43",
+  sourceSha256: "320240bf563fcd55e7d433ae414194aa498ca88ed4b0be4b9021f7c7534ff602",
   accessedAt: productAccessedAt, expiryPolicy: "on-release-change", expiresAt: null,
   sourceExcerpt: "A local [Model Context Protocol](https://modelcontextprotocol.io) server that lets an MCP client",
 } as const satisfies EvidenceSource;
@@ -75,19 +75,21 @@ const taggedQualification = {
   sourceRef: `v${productFacts.version}:docs/qualification/NOT_QUALIFIED_ON_LOGIC13.md#Operations-not-qualified-on-Logic-Pro-13-0-7801`,
   sourceHeading: "Operations not qualified on Logic Pro 13.0 (7801)",
   evidenceFile: `docs/evidence/product-qualification-v${productFacts.version}.txt`,
-  sourceSha256: "8282813b30991d739d707f63ba87af4947ea25a84db026ff95a2a40ba718484b",
+  sourceSha256: "3a27fe567659d299288682ac4e4ba2e31d742da566d995d2e50ce8e9f984cce3",
   accessedAt: productAccessedAt, expiryPolicy: "on-release-change", expiresAt: null,
   sourceExcerpt: "Listed operations: 121",
 } as const satisfies EvidenceSource;
 
-function releaseSource(sourceHeading: string, sourceExcerpt: string): EvidenceSource {
-  const sourceUrl = `${productFacts.githubUrl}/releases/tag/v${productFacts.version}`;
+function releaseSource(sourceHeading: string, sourceExcerpt: string, version = productFacts.version): EvidenceSource {
+  const previous = version === "3.23.0";
+  const sourceUrl = `${productFacts.githubUrl}/releases/tag/v${version}`;
   return {
     sourceType: "release-notes", sourceUrl, sourceHeading, sourceExcerpt,
-    sourceRef: `${sourceUrl}#${sourceHeading.toLowerCase().replaceAll(" ", "-")}`,
-    evidenceFile: `docs/evidence/product-release-v${productFacts.version}.txt`,
-    sourceSha256: "e2b25b04bc90f6f58587f2c23396db824db900537c5647497560d574cb40aed6",
-    accessedAt: productAccessedAt, expiryPolicy: "on-release-change", expiresAt: null,
+    sourceRef: `${sourceUrl}#${sourceHeading.toLowerCase().replaceAll(",", "").replaceAll(" ", "-")}`,
+    evidenceFile: `docs/evidence/product-release-v${version}.txt`,
+    // The patch snapshot pins all bytes except the independently checked binary digest.
+    sourceSha256: previous ? "e2b25b04bc90f6f58587f2c23396db824db900537c5647497560d574cb40aed6" : "7224ed49e4d0025aad2c39fda2640f80d65e0650069c7669270ffe10640fc926",
+    accessedAt: previous ? "2026-12-26T08:39:04Z" : productAccessedAt, expiryPolicy: "on-release-change", expiresAt: null,
   };
 }
 
@@ -196,6 +198,18 @@ const workflowClaims = Object.values(pageRecords).flatMap((record): readonly Cla
   ];
 });
 
+const release = productFacts.release;
+const languageCheck = releaseSource("How it was checked", "The release check of the tagged build ran in one language. The full run in ten languages is that of 3.23.0");
+const mixerLimit = releaseSource("Known, not new", "With Logic in English and a narrow Mixer");
+const fixSource = releaseSource("What happens now", "If your project changed in the meantime, it stays as you saved it.");
+const affectedSource = releaseSource("Who is affected", "In 3.22.0 and 3.23.0 the edit went straight into the project.");
+const scopeSource = releaseSource("How it was checked", "Not verified: Logic Pro 12.x and earlier");
+const changeSources = [
+  "Preview names, colours and stacks", "Edit part of a MIDI region", "Read saved Flex Pitch notes",
+  "Resume an interrupted stem export", "With several tracks selected", "check the finished MIDI file",
+  "The old 0–1 values are refused.", "The old `set_plugin_param` command is disabled.",
+].map((excerpt, index) => releaseSource(index < 4 ? "What you can do now" : index < 6 ? "Fixed" : "Changes to existing commands", excerpt, "3.23.0"));
+
 const coreClaims = [
   claim({ key: "requirements", subject: "runtime.requirements", exactText: productFacts.requirements, source: { ...taggedSetup, sourceRef: `v${productFacts.version}:docs/SETUP.md#Requirements`, sourceHeading: "Requirements", sourceExcerpt: "works down to the 12.0.1 floor on a best-effort basis" }, surfaces: ["ui", "llms"], routes: ["/guides/logic-pro-mcp", "/llms.txt"], scope: "installation", limitation: "Logic Pro versions below the declared current 13.0 are best-effort, down to the 12.0.1 floor." }),
   claim({ key: "homebrew-install", subject: "install.homebrew.command", exactText: "brew install logic-pro-mcp", source: taggedSetup, surfaces: ["ui", "llms"], routes: ["/", "/llms.txt"], scope: "installation", limitation: "Homebrew 6 requires explicit trust for third-party taps." }),
@@ -203,14 +217,19 @@ const coreClaims = [
   claim({ key: "midi-send-only", subject: "logic_midi.send-only.outcome", exactText: "send-only operations report State B with the no-readback reason.", source: taggedApi, surfaces: ["ui"], routes: ["/use-cases/compose-midi"], scope: "logic_midi", limitation: "A successful send is not proof that a region or audible result exists." }),
   claim({ key: "plugin-applyback", subject: "logic_plugins.state-a", exactText: "The verified response reports the expected project, target slot or parameter, and matching post-write observation.", source: taggedSecurity, surfaces: ["ui"], routes: ["/use-cases/mixer-automation"], scope: "logic_plugins", limitation: "Only supported stock-plugin parameters can produce verified writes." }),
   claim({ key: "logic13-qualification", subject: "logic13.qualification", exactText: productFacts.qualification, source: taggedQualification, surfaces: ["ui", "llms"], routes: ["/", "/llms.txt"], scope: "Logic Pro 13.0 live qualification", limitation: "The tagged README’s qualification section gives 121 of 160 as unqualified. Its table and subsequent 17-operation list disagree with that count." }),
-  claim({ key: "locale-measurement", subject: "locales.measurement", exactText: productFacts.locales, source: releaseSource("What was checked", "English, Japanese and Spanish: all 116 on the release file."), surfaces: ["ui", "llms"], routes: ["/", "/llms.txt"], scope: "Logic Pro 13.0 language checks", limitation: "Seven languages repeated 14 commands on the release file." }),
-  ...productFacts.release.changes.map((exactText, index) => claim({
-    key: `release-change-${index}`, subject: `release.change.${index}`, exactText,
-    source: releaseSource(index < 4 ? "What you can do now" : index < 6 ? "Fixed" : "Changes to existing commands",
-      ["Preview names, colours and stacks", "Edit part of a MIDI region", "Read saved Flex Pitch notes", "Resume an interrupted stem export", "With several tracks selected", "check the finished MIDI file", "The old 0–1 values are refused.", "The old `set_plugin_param` command is disabled."][index]),
-    surfaces: ["ui", "llms"], routes: ["/", "/llms.txt"], scope: "Published changes", limitation: productFacts.release.measurementScope,
-  })),
-  claim({ key: "release-limits", subject: "release.limits", exactText: productFacts.release.knownLimits, source: releaseSource("Known limits", "Loading a patch already selected in the Library onto another track is still unresolved"), surfaces: ["ui", "llms"], routes: ["/", "/llms.txt"], scope: "Published limitations", limitation: productFacts.release.measurementScope }),
+  claim({ key: "locale-measurement", subject: "locales.measurement", exactText: productFacts.locales, source: languageCheck, surfaces: ["ui", "llms"], routes: ["/", "/llms.txt", "/llms-full.txt"], scope: "Logic Pro 13.0 language checks", limitation: release.measurementScope }),
+  claim({ key: "binary-sha256", subject: "release.binary.sha256", exactText: release.binarySha256, source: releaseSource("How it was checked", release.binarySha256), surfaces: ["ui", "llms"], routes: ["/", "/llms.txt", "/llms-full.txt"], scope: "LogicProMCP executable", limitation: "The installer requires the separate archive checksum." }),
+  ...[release, release.ko].flatMap((notes, index) => [
+    { key: "fix", exactText: notes.fix, source: fixSource },
+    { key: "affected", exactText: notes.affected, source: affectedSource },
+    { key: "scope", exactText: notes.measurementScope, source: scopeSource },
+    ...notes.changes.map((exactText, i) => ({ key: `change-${i}`, exactText, source: changeSources[i] })),
+    { key: "limits", exactText: notes.knownLimits, source: mixerLimit },
+  ].map(({ key, exactText, source }) => claim({
+    key: `release-${index ? "ko-" : ""}${key}`, subject: `release.${index ? "ko" : "en"}.${key}`, exactText, source,
+    surfaces: ["ui", "llms"], routes: ["/", "/llms.txt", "/llms-full.txt"], scope: index ? "Korean release notes" : "English release notes", limitation: release.measurementScope,
+  }))),
+  claim({ key: "release-ko-locales", subject: "release.ko.locales", exactText: release.ko.locales, source: languageCheck, surfaces: ["ui"], routes: ["/"], scope: "Korean release notes", limitation: release.measurementScope }),
   claim({ key: "macos-permissions", subject: "installation.permissions", exactText: productFacts.permissionGuide, source: { ...taggedSetup, sourceRef: `v${productFacts.version}:docs/SETUP.md#macos-permissions`, sourceHeading: "macOS Permissions", sourceExcerpt: "It is the client app when the client lets the server inherit responsibility, and the LogicProMCP binary itself when the client disclaims it" }, surfaces: ["ui", "llms"], routes: ["/", "/llms-full.txt"], scope: "macOS permissions", limitation: "Check the principal from the affected client." }),
   claim({ key: "binaries-unsigned", subject: "release.signing", exactText: "Release binaries are signed with the project certificate under a fixed identifier but not notarized by Apple.", source: { ...taggedSecurity, sourceRef: `v${productFacts.version}:SECURITY.md#Deployment-security`, sourceHeading: "Deployment security", sourceExcerpt: "new versioned `Cellar` folder, needs a new grant. It is not an Apple Developer ID signature and releases are not notarized:" }, surfaces: ["ui"], routes: ["/guides/logic-pro-mcp"], scope: "installation", limitation: "Grants depend on the TCC principal and binary path." }),
   claim({ key: "oss-program", subject: "program.claude-for-open-source", exactText: "Officially selected for Anthropic's Claude for Open Source program.", source: { ...taggedReadme, sourceRef: `v${productFacts.version}:README.md#selected-for-anthropic-s-claude-for-open-source-program`, sourceHeading: "Selected for Anthropic's Claude for Open Source program", sourceExcerpt: "Logic Pro MCP has been **officially selected for Anthropic's Claude for Open Source program**" }, surfaces: ["ui"], routes: ["/"], scope: "project recognition", limitation: "Program selection recognizes the open-source project; it is not an Apple or Logic Pro endorsement." }),
