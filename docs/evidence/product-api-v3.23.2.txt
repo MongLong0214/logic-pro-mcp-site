@@ -1,12 +1,12 @@
-Source URL: https://github.com/MongLong0214/logic-pro-mcp/blob/v3.23.1/docs/API.md
-Source tag: v3.23.1
+Source URL: https://github.com/MongLong0214/logic-pro-mcp/blob/v3.23.2/docs/API.md
+Source tag: v3.23.2
 Source path: docs/API.md
 Source headings: API Reference; logic_plugins; logic_midi; logic_project; Release qualification; logic_mixer
-Accessed UTC: 2026-12-27T04:28:45Z
+Accessed UTC: 2026-12-28T00:45:21Z
 Expiry policy: on-release-change
-Original source SHA256: 74a4fcbbf6d38814aa847ad9a94e648ce1595ef27bb83119d20abb6cb231bb9e
-Original Git blob SHA: 0c924b1ec3c86c20c5b8557ad8b8feb6c168fefd
-Snapshot note: taken from commit f544e0bae31464229e63765f62baa046031e0375 for v3.23.1.
+Original source SHA256: c2b75df32eec6cd3afd93191f2eebe0052f6df1367537f1efe1028b37c5a58e1
+Original Git blob SHA: 60daabcd8d937ef6b403f014ff39dc96a3bfa0f8
+Snapshot note: taken from commit 06227fbd0d33a5c643b4d61ec73ecebc8c16441e for v3.23.2.
 
 Exact excerpts (selected, noncontiguous):
 # API Reference
@@ -16,7 +16,7 @@ Current surface: Logic Pro MCP exposes 10 tools, 19 static resources, and 12 res
 Use tools for actions. Use resources for state. Treat every mutating result as one of:
 
 - State A: confirmed success. The server wrote to Logic and independently read the result back.
-- State B: uncertain success. The server attempted the action but could not verify the result.
+- State B: the requested result is unconfirmed. For `tracks.select` on Logic 13 and later, both `success` and `verified` are false.
 - State C: hard failure. The action did not land and is safe to retry only when `retry_safe` says so.
 
 ## Release qualification

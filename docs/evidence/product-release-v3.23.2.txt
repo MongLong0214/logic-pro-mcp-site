@@ -1,0 +1,40 @@
+Source URL: https://github.com/MongLong0214/logic-pro-mcp/releases/tag/v3.23.2
+Source tag: v3.23.2
+Source headings: What went wrong; What happens now; Known limit on Logic 13.0.1; How it was checked
+Accessed UTC: 2026-12-28T00:45:21Z
+Expiry policy: on-release-change
+Snapshot note: published release notes of tag v3.23.2; the pin replaces the LogicProMCP binary SHA-256.
+
+# Logic Pro MCP v3.23.2
+
+Selecting and editing tracks works again on Logic Pro 13.0.1. Update if your Logic is 13.0.1.
+
+## What went wrong
+
+Logic 13.0.1 no longer moves the track selection when the assistant asks for it in the way 3.23.1 did. With a control surface set up, `select` failed for most tracks, and `mute`, `solo`, `arm` and `rename` were refused. In both setups `select` could answer `success: true`, marked unverified, while another track was selected.
+
+In a project with 32 tracks, 3.23.1 selected the right track in 7 of 33 tries with a control surface and in 1 of 33 without. None of its mutes, renames or record enables went through.
+
+## What happens now
+
+- `select` moves the selection through the Mixer, with or without a control surface, and says so only after reading that exactly the requested track is selected. Tracks with the same name are told apart.
+- If the selection cannot be proven, the answer is `success: false`. Paste, record and note input stay blocked until a new `select` succeeds.
+- `mute`, `solo`, `arm` and `rename` read every other visible track before and after the edit. If another one changed, the server puts it back, names the track, and says in `state_restored` whether that worked.
+- Two tracks that share one channel cannot be edited one at a time. These edits are refused before anything is written, and the answer names the other track.
+- Logic keeps one armed track per audio input. `arm` says so before it would switch another track off. `arm_only` does it for you.
+
+In the same project, with and without a control surface, 3.23.2 selected the right track in 32 of 33 tries. It never edited or selected another track, and never reported a success that had not happened. The one refused selection was the second of two tracks that share a channel. `mute`, `solo`, `rename` and `arm` worked on every tested track but those two.
+
+## Known limit on Logic 13.0.1
+
+`logic_edit quantize` refuses on 13.0.1 and changes nothing. The cause is in the way the server reads the Region inspector there. The repair comes with a later version.
+
+## How it was checked
+
+Throw-away projects on Logic Pro 13.0.1, each command judged by reading Logic's own window, not by the server's answer: a simple project with 4 tracks and one with 32 tracks, among them two tracks with the same name, two tracks on one channel and two hidden tracks, each with and without a control surface.
+
+Verified on: Logic Pro 13.0.1 (7801.111.1), macOS 26.3 (25D125), one Mac, in one language.
+
+Not verified: Logic Pro 13.0 and earlier with this version; the ten interface languages on 13.0.1, whose last full run is that of 3.23.0 on 13.0; control of Logic Pro in Apple Creator Studio; other macOS versions, including macOS 27. Logic 12 keeps the way 3.23.1 selects tracks.
+
+SHA-256 of `LogicProMCP`: `ab428442020763b67a9e79826a0db41fb4b62496889b38235369c007fa654de0`

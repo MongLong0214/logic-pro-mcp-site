@@ -57,6 +57,8 @@ export function HomePage({ registrations }: { registrations: Registrations }) {
             <h3>What changed in {productFacts.version}</h3>
             <p>{release.fix}</p>
             <p>{release.affected}</p>
+            <h3>In 3.23.1</h3>
+            <p>{release.earlier}</p>
             <h3>New in 3.23.0</h3>
             <ul className="release-changes">{release.changes.map((change) => <li key={change}>{change}</li>)}</ul>
             <p>{release.knownLimits}</p>
@@ -65,6 +67,8 @@ export function HomePage({ registrations }: { registrations: Registrations }) {
               <h3>v{productFacts.version} 변경 사항</h3>
               <p>{release.ko.fix}</p>
               <p>{release.ko.affected}</p>
+              <h3>3.23.1</h3>
+              <p>{release.ko.earlier}</p>
               <h3>3.23.0의 새로운 기능</h3>
               <ul className="release-changes">{release.ko.changes.map((change) => <li key={change}>{change}</li>)}</ul>
               <p>{release.ko.knownLimits}</p>

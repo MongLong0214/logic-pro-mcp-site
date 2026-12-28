@@ -177,11 +177,11 @@ test("Given release-facts.json, when the landing page and llms.txt render, then 
   assert.equal(releaseFacts.changes.length, 8);
   assert.equal(releaseFacts.ko.changes.length, releaseFacts.changes.length);
   assert.ok(home.includes(flat(releaseFacts.ko.locales)));
-  assert.match(home, /3\.23\.1 릴리스 빌드는 한 언어로 확인했습니다/);
+  assert.match(home, /3\.23\.2 릴리스 빌드는 Logic Pro 13\.0\.1에서 한 언어로 확인했습니다/);
   assert.match(releaseFacts.binarySha256, /^[a-f0-9]{64}$/i);
   const full = flat(await (await render("/llms-full.txt")).text());
   for (const surface of [home, llms, full]) {
-    assert.match(surface, /3\.23\.1 release build was checked in one language. The full ten-language run was for 3\.23\.0/);
+    assert.match(surface, /3\.23\.2 release build was checked on Logic Pro 13\.0\.1 in one language. The full ten-language run was for 3\.23\.0 on Logic Pro 13\.0/);
     assert.ok(surface.includes(releaseFacts.binarySha256));
   }
   assert.ok(releaseFacts.changes.every((change) => change.length <= 240));
@@ -192,7 +192,7 @@ test("Given release-facts.json, when the landing page and llms.txt render, then 
     }
     for (const [notes, title] of [[releaseFacts, "New in 3.23.0"], [releaseFacts.ko, "3.23.0의 새로운 기능"]]) {
       let offset = 0;
-      for (const text of [notes.fix, notes.affected, title, ...notes.changes, notes.knownLimits, notes.measurementScope]) {
+      for (const text of [notes.fix, notes.affected, notes.earlier, title, ...notes.changes, notes.knownLimits, notes.measurementScope]) {
         const position = surface.indexOf(flat(text), offset);
         assert.ok(position >= 0, `missing or out of order: ${text.slice(0, 60)}`);
         offset = position + flat(text).length;
