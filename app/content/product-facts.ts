@@ -17,7 +17,7 @@ export const productFacts = {
   requirements: "macOS 14+ for the server. Logic Pro 13.0 is the declared current version; the supported floor is 12.0.1, on a best-effort basis. Desktop Logic Pro is the qualified variant; Logic Pro Creator Studio can be targeted, but control of it has not been qualified.",
   qualification: "On Logic Pro 13.0 (build 7801), 39 of 160 operations are live-qualified. The qualification list gives a reason for each of the 121 unqualified operations.",
   qualificationUrl: `${githubUrl}/blob/${tag}/docs/qualification/NOT_QUALIFIED_ON_LOGIC13.md`,
-  locales: "The 3.23.1 release build was checked in one language. The full ten-language run was for 3.23.0. This release changes no Logic menu, window or label handling.",
+  locales: "The 3.23.2 release build was checked on Logic Pro 13.0.1 in one language. The full ten-language run was for 3.23.0 on Logic Pro 13.0.",
   installCommand: [
     "brew tap MongLong0214/logic-pro-mcp https://github.com/MongLong0214/logic-pro-mcp",
     "brew trust monglong0214/logic-pro-mcp",
@@ -37,6 +37,8 @@ export function releaseNotesMarkdown() {
     index ? `## v${release.version} 변경 사항` : `## What changed in ${release.version}`,
     notes.fix,
     notes.affected,
+    index ? "## 3.23.1" : "## In 3.23.1",
+    notes.earlier,
     index ? "## 3.23.0의 새로운 기능" : "## New in 3.23.0",
     notes.changes.map((change) => `- ${change}`).join("\n"),
     notes.knownLimits,

@@ -1,15 +1,15 @@
-Source URL: https://github.com/MongLong0214/logic-pro-mcp/blob/v3.23.1/docs/qualification/NOT_QUALIFIED_ON_LOGIC13.md
-Source tag: v3.23.1
+Source URL: https://github.com/MongLong0214/logic-pro-mcp/blob/v3.23.2/docs/qualification/NOT_QUALIFIED_ON_LOGIC13.md
+Source tag: v3.23.2
 Source path: docs/qualification/NOT_QUALIFIED_ON_LOGIC13.md
-Source headings: Operations not qualified on Logic Pro 13.0 (7801); By reason
-Accessed UTC: 2026-12-27T04:28:45Z
+Source headings: Operations not qualified on Logic Pro 13.0.1 (7801.111.1); By reason
+Accessed UTC: 2026-12-28T00:45:21Z
 Expiry policy: on-release-change
-Original source SHA256: e6d7d010d737d0579a8a8cb90c66cd92439941e6982cb6ffa7925aa2cd71f2dc
-Original Git blob SHA: 717df2219373a80d3e1d3d2dbd17245003f603cb
-Snapshot note: taken from commit f544e0bae31464229e63765f62baa046031e0375 for v3.23.1.
+Original source SHA256: 6ae2ce546a20453481be30cdf1dc175786c9424afb0583060a33ba7aafd922df
+Original Git blob SHA: 5417b5a33ac09ae8ea849c6c27088c114420f560
+Snapshot note: taken from commit 06227fbd0d33a5c643b4d61ec73ecebc8c16441e for v3.23.2.
 
 Exact excerpts (selected, noncontiguous):
-# Operations not qualified on Logic Pro 13.0 (7801)
+# Operations not qualified on Logic Pro 13.0.1 (7801.111.1)
 
 Generated from `docs/qualification/not-qualified-logic13.json`. Do not edit by hand:
 `QualificationNotQualifiedListTests` fails when this file differs from the generator.

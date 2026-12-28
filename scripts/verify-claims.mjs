@@ -69,7 +69,7 @@ for (const claim of claimLedger) {
     assert.equal(claim.expiryPolicy, "on-release-change", `${claim.key}: product evidence expires on release change`);
     assert.equal(claim.expiresAt, null, `${claim.key}: release-pinned evidence has no time expiry`);
     if (claim.sourceType === "release-notes") {
-      const version = /^release-(ko-)?change-\d+$/.test(claim.key) ? "3.23.0" : productFacts.version;
+      const version = /^release-(ko-)?change-\d+$/.test(claim.key) ? "3.23.0" : /^release-(ko-)?earlier$/.test(claim.key) ? "3.23.1" : productFacts.version;
       assert.equal(claim.sourceUrl, `${productFacts.githubUrl}/releases/tag/v${version}`);
       assert.equal(claim.evidenceFile, `docs/evidence/product-release-v${version}.txt`);
       assert.equal(claim.sourceRef, `${claim.sourceUrl}#${claim.sourceHeading.toLowerCase().replace(/[^a-z0-9 ]/g, "").replaceAll(" ", "-")}`);
@@ -88,13 +88,13 @@ for (const claim of claimLedger) {
     const bytes = await readFile(new URL(claim.evidenceFile, root));
     evidence = bytes.toString("utf8");
     let pinned = evidence;
-    if (claim.evidenceFile === "docs/evidence/product-release-v3.23.1.txt") {
+    const label = "SHA-256 of `LogicProMCP`: `";
+    if (claim.evidenceFile === `docs/evidence/product-release-v${productFacts.version}.txt`) {
       const binary = productFacts.release.binarySha256;
       assert.match(binary, /^[a-f0-9]{64}$/i);
-      const label = "SHA-256 of `LogicProMCP`: `";
       assert.ok(evidence.includes(label + binary + "`"), "binary SHA-256 differs from the release notes");
-      pinned = evidence.replace(label + binary, label);
     }
+    if (claim.sourceType === "release-notes") pinned = evidence.replace(/(SHA-256 of `LogicProMCP`: `)[a-f0-9]{64}/i, "$1");
     assert.equal(createHash("sha256").update(pinned).digest("hex"), claim.sourceSha256, `${claim.key}: evidence hash mismatch`);
     evidenceCache.set(claim.evidenceFile, evidence);
   }
