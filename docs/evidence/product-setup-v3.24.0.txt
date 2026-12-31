@@ -1,12 +1,12 @@
-Source URL: https://github.com/MongLong0214/logic-pro-mcp/blob/v3.23.2/docs/SETUP.md
-Source tag: v3.23.2
+Source URL: https://github.com/MongLong0214/logic-pro-mcp/blob/v3.24.0/docs/SETUP.md
+Source tag: v3.24.0
 Source path: docs/SETUP.md
 Source headings: Requirements; Install; macOS Permissions
-Accessed UTC: 2026-12-28T00:45:21Z
+Accessed UTC: 2026-12-31T09:20:58Z
 Expiry policy: on-release-change
-Original source SHA256: 0d5bb3dc4656d59011ff9fff014edc23f5441c0e3d8fdebebddbea15728eebf2
-Original Git blob SHA: b1bc227fc3eabb0468e262c9c726a7200e2855b1
-Snapshot note: taken from commit 06227fbd0d33a5c643b4d61ec73ecebc8c16441e for v3.23.2.
+Original source SHA256: c07701ac564ee196f377f129974c595d3f2a141997aad2ed762c4a5a2d7413a9
+Original Git blob SHA: 8b620dc09e4bf46f4a11201689b3bee026f39518
+Snapshot note: taken from commit 6a96e3e54cffe2b0aad5798ded4a906f2ca38e0d for v3.24.0.
 
 Exact excerpts (selected, noncontiguous):
 ## Requirements
@@ -37,8 +37,8 @@ swift build -c release
 Pinned shell installer:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MongLong0214/logic-pro-mcp/v3.23.2/Scripts/install.sh -o install.sh
-# inspect install.sh, then copy the archive pin from the v3.23.2 release:
+curl -fsSL https://raw.githubusercontent.com/MongLong0214/logic-pro-mcp/v3.24.0/Scripts/install.sh -o install.sh
+# inspect install.sh, then copy the archive pin from the v3.24.0 release:
 LOGIC_PRO_MCP_SHA256=<sha256 for LogicProMCP-macOS-universal.tar.gz entry> bash install.sh
 ```
 
