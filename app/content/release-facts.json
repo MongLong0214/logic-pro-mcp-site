@@ -1,47 +1,47 @@
 {
-  "version": "3.23.2",
-  "releaseDate": "2026-12-28",
-  "releaseDateLabel": "December 28, 2026",
-  "factsAsOf": "2026-12-28",
-  "measurementScope": "Logic Pro 13.0.1 (7801.111.1), macOS 26.3 (25D125), one Mac, one language; not verified: Logic Pro 13.0 and earlier with this version, control of Logic Pro in Apple Creator Studio, other macOS versions including macOS 27; the full run in ten languages is that of 3.23.0 on Logic Pro 13.0",
+  "version": "3.24.0",
+  "releaseDate": "2026-12-31",
+  "releaseDateLabel": "December 31, 2026",
+  "factsAsOf": "2026-12-31",
+  "measurementScope": "Logic Pro 13.0.1 (7801.111.1), macOS 26.3 (25D125), one Mac: the full release check in two languages, Korean and English, and a short check in all ten Logic languages, both on the published file; not verified: Logic Pro 12.x and earlier, control of Logic Pro in Apple Creator Studio, other macOS versions including macOS 27",
   "distribution": {
-    "github": "GitHub release v3.23.2 (2026-12-28) is the Latest release.",
-    "packageManagers": "v3.23.2 is the published stable on Homebrew, the MCP registry and GitHub. brew install gives 3.23.2.",
-    "getToday": "You can also use the pinned shell installer at the v3.23.2 tag (it needs the archive SHA-256 from the release), the one-click LogicProMCP.mcpb bundle for Claude Desktop, or build from source.",
-    "next": "Changes after 3.23.2 appear under Unreleased in the project CHANGELOG."
+    "github": "GitHub release v3.24.0 (2026-12-31) is the Latest release.",
+    "packageManagers": "v3.24.0 is the published stable on Homebrew, the MCP registry and GitHub. brew install gives 3.24.0.",
+    "getToday": "You can also use the pinned shell installer at the v3.24.0 tag (it needs the archive SHA-256 from the release), the one-click LogicProMCP.mcpb bundle for Claude Desktop, or build from source.",
+    "next": "Changes after 3.24.0 appear under Unreleased in the project CHANGELOG."
   },
   "clientNote": "Claude Desktop is a supported client: open LogicProMCP.mcpb from the release, or point claude_desktop_config.json at the Homebrew binary, then run LogicProMCP --request-permissions once.",
-  "fix": "Selecting and editing tracks (`select`, `mute`, `solo`, `arm`, `rename`) works again on Logic Pro 13.0.1. `select` now says it worked only after reading that exactly the requested track is selected.",
-  "affected": "Update if you use Logic Pro 13.0.1, where 3.23.1 could no longer select or edit tracks reliably.",
-  "earlier": "3.23.1: `offline_edit` with `owned: true` checks edits in a copy and keeps work you save during the check.",
+  "fix": "Sends work on a strip with several Sends, with a Send to bus 10 or above, and when a Send is raised from a low level. `arm` works without `setup_arm_key`, and `set_instrument` works again on Logic Pro 13.0.1 when the Browser shows All or is sorted by relevance, the default.",
+  "affected": "Update if a track has more than one Send, if you send to bus 10 or above, if you arm tracks through the assistant, or if Logic runs in French, where `set_tempo` was refused.",
+  "earlier": "3.23.2: tracks can be selected and edited again on Logic Pro 13.0.1.",
   "changes": [
-    "Preview names, colours and stacks with `organize_plan`. Use `offline_edit` in `organize` mode to put the drums in a summing stack in a new copy.",
-    "Edit part of a MIDI region with `offline_edit`. Soften just the hi-hats by lowering the velocity of one pitch.",
-    "Read saved Flex Pitch notes with `offline_read`. Use `offline_edit` to split a vocal note where the second syllable starts.",
-    "Resume an interrupted stem export with `export_resume`. Check the files in the new stems folder. The assistant can’t verify which file belongs to each track.",
-    "With several tracks selected, you can change the level, pan, mute, solo, automation mode, sends, output or plug-ins of just the track you named, even after Undo (#2008).",
-    "`export_track_midi` and `read_track_notes` wait for the first export folder and check the finished MIDI file even if the Save panel closes late (#2003).",
-    "Breaking change — use `level_db` for track, master and send levels. Try `level_db: \"-6.0\"`. The old 0–1 values are refused. For a level between steps, you get both nearby choices.",
-    "Use `logic_plugins set_param_verified`. The old `set_plugin_param` command is disabled."
+    "Several Sends on one strip: read each level in `logic://mixer`, then change the level, the mode or the destination of just one of them (#2046).",
+    "Let the assistant rename tracks in bulk: `organize_plan` with `steps: [\"name\"]` plans 2 to 128 name changes, you approve it, and `apply_session_repair` makes them and checks each row. It needs `LOGIC_MCP_ADR004_MUTATION_SAGA=1`.",
+    "`insert_plugin` takes every stock effect under the short name you see in Logic, such as `Loudness`. 26 of them failed before (#2040).",
+    "Change one event of the Tempo List with `set_tempo_event`, decimals included, in English or Korean Logic. Verified automation edits return the steps that take them back (#884).",
+    "Keep working in another app: `goto_position` and the Channel EQ commands no longer bring Logic to the front (#1906).",
+    "Cancel means stop: a cancelled menu command no longer makes its change afterwards (#2010), and a bounce cancelled before it reaches Save writes no file (#2001).",
+    "Read the notes of one selected MIDI region with `read_selected_region_events` in a saved, clean 4/4 project. `read_region_events` compares a region with a `record_sequence` result (#302).",
+    "`save_as` finds a project that Logic saves into its own folder (#2050), and `create_marker` confirms a marker it named (#2048)."
   ],
-  "knownLimits": "Known limits in 3.23.2: `logic_edit quantize` refuses on Logic Pro 13.0.1 and changes nothing. Loading a patch already selected in the Library onto another track is still unresolved (#2000). With PostEvent denied, Accessibility can still read tracks and transport, press Play and Stop, and move faders. Simulated clicks and keystrokes are blocked. Mute and solo can return `post_event_denied` if they need a shortcut. This release hasn’t been verified on macOS 27.3 with Creator Studio (#1967). With the Mixer in the All view, tracks and returns get no `mix_` reference, so verified sends and outputs are refused. Switch the Mixer to Tracks and run `inspect_session` again (#2012). Flex Pitch edits require a region that Logic has already analysed with Flex Pitch and saved. Most commands that use a Logic menu still finish after you cancel them. `set_automation` stops if you cancel before it chooses a mode (#2010). With Logic in English, a narrow Mixer hides the type buttons in a menu, so `rename`, `mute`, `solo` and `arm` refuse to run until you close the right-hand list pane or widen the window (#2026). Two tracks that share one channel can't be edited one at a time: `mute`, `solo`, `arm` and `rename` are refused before anything is written.",
-  "binarySha256": "ab428442020763b67a9e79826a0db41fb4b62496889b38235369c007fa654de0",
+  "knownLimits": "Known limits in 3.24.0: `logic_edit quantize` refuses when a region of the selection reaches beyond the visible part of the Tracks area; zoom out first. A new Aux is refused when the session has more strips than the Mixer window shows at once (#2046). The first Send change right after a project was opened can be right and still be answered State B; seen in 2 of 33 changes on Logic Pro 13.0, and `logic://mixer` shows the Send as it is (#2046). Moving a track stack to an exact position isn’t supported yet (#969). A plan with one name change is refused on Logic Pro 13.0.1; use `logic_tracks rename`. Session repairs were measured with 30 tracks; with 60, a plan that also makes folders has not passed yet (#1688). `set_tempo_event` works in English or Korean Logic only. `logic_edit split` works in English only, needs a MIDI setup of its own and a region that starts and ends on whole bars. With PostEvent denied, Accessibility can still read tracks and transport, press Play and Stop, and move faders. Simulated clicks and keystrokes are blocked. Flex Pitch edits require a region that Logic has already analysed with Flex Pitch and saved. Control of Logic Pro in Creator Studio is not verified; a test run on it helps (#2048). Two tracks that share one channel can't be edited one at a time: `mute`, `solo`, `arm` and `rename` are refused before anything is written.",
+  "binarySha256": "77f54e3cdce090b274cb923fc59cc1601716af69380c946598b14dd0f746bda2",
   "ko": {
-    "fix": "Logic Pro 13.0.1에서 트랙 선택과 편집(`select`, `mute`, `solo`, `arm`, `rename`)이 다시 동작합니다. 이제 `select`는 요청한 트랙 하나만 선택된 것을 읽어 확인한 뒤에만 성공이라고 알려 줍니다.",
-    "affected": "Logic Pro 13.0.1을 사용한다면 업데이트하세요. 3.23.1은 이 버전에서 트랙을 안정적으로 선택하거나 편집하지 못했습니다.",
-    "earlier": "3.23.1: `offline_edit`에서 `owned: true`를 사용하면 복사본에서 편집 결과를 확인하고, 확인 중에 저장한 작업을 보존합니다.",
+    "fix": "센드가 여러 개인 스트립, 버스 10 이상으로 가는 센드, 낮은 레벨에서 올린 센드가 제대로 동작합니다. `arm`은 `setup_arm_key` 없이 쓸 수 있고, `set_instrument`는 브라우저가 전체(All) 보기이거나 관련도순(기본값)일 때 Logic Pro 13.0.1에서 다시 동작합니다.",
+    "affected": "한 트랙에 센드가 둘 이상이거나, 버스 10 이상으로 센드를 보내거나, 어시스턴트로 녹음 대기를 켜거나, Logic을 프랑스어로 써서 `set_tempo`가 거부되었다면 업데이트하세요.",
+    "earlier": "3.23.2: Logic Pro 13.0.1에서 트랙 선택과 편집이 다시 동작합니다.",
     "changes": [
-      "`organize_plan`으로 이름, 색상, 스택을 미리 확인하세요. `offline_edit`의 `organize` 모드로 새 복사본에서 드럼 트랙을 서밍 스택으로 묶을 수 있습니다.",
-      "`offline_edit`으로 MIDI 리전의 일부만 편집하세요. 특정 음의 벨로시티를 낮춰 하이햇만 부드럽게 만들 수 있습니다.",
-      "`offline_read`로 저장된 Flex Pitch 음표를 읽고 `offline_edit`으로 두 번째 음절이 시작되는 지점에서 보컬 음표를 나눌 수 있습니다.",
-      "`export_resume`으로 중단된 스템 내보내기를 재개하세요. 새 스템 폴더의 파일을 직접 확인하세요. 어시스턴트는 각 파일이 어느 트랙에 해당하는지 확인할 수 없습니다.",
-      "여러 트랙을 선택한 상태에서도 지정한 트랙의 레벨, 팬, 음소거, 솔로, 오토메이션 모드, 센드, 출력, 플러그인만 바꿀 수 있습니다. 실행 취소 후에도 마찬가지입니다 (#2008).",
-      "`export_track_midi`와 `read_track_notes`는 첫 내보내기 폴더가 생길 때까지 기다리고 저장 창이 늦게 닫혀도 완성된 MIDI 파일을 확인합니다 (#2003).",
-      "호환성 변경 — 트랙, 마스터, 센드 레벨에는 `level_db`를 사용하세요. 예를 들어 `level_db: \"-6.0\"`을 입력하세요. 기존 0–1 값은 거부됩니다. 두 단계 사이의 값을 입력하면 가까운 두 값을 알려 줍니다.",
-      "`logic_plugins set_param_verified`를 사용하세요. 기존 `set_plugin_param` 명령은 비활성화되었습니다."
+      "센드가 여러 개인 스트립: `logic://mixer`에서 센드마다 레벨을 읽고, 그중 하나의 레벨이나 모드, 목적지만 바꿀 수 있습니다 (#2046).",
+      "어시스턴트에게 트랙 이름 일괄 변경을 맡겨 보세요. `organize_plan`에 `steps: [\"name\"]`을 주면 이름 변경 2~128개의 계획을 세우고, 승인하면 `apply_session_repair`가 실행한 뒤 행마다 확인합니다. `LOGIC_MCP_ADR004_MUTATION_SAGA=1`이 필요합니다.",
+      "`insert_plugin`에 Logic에 보이는 짧은 이름을 그대로 쓰세요. `Loudness`처럼 전에는 실패하던 기본 이펙트 26개가 들어갑니다 (#2040).",
+      "`set_tempo_event`로 템포 목록의 이벤트 하나를 소수점까지 바꿀 수 있습니다. 영어나 한국어 Logic에서 동작합니다. 검증된 오토메이션 편집은 되돌리는 단계를 함께 알려 줍니다 (#884).",
+      "다른 앱에서 계속 작업하세요. `goto_position`과 Channel EQ 명령이 더는 Logic을 앞으로 가져오지 않습니다 (#1906).",
+      "취소하면 멈춥니다. 취소한 메뉴 명령이 나중에 실행되지 않고 (#2010), 저장 단계에 이르기 전에 취소한 바운스는 파일을 만들지 않습니다 (#2001).",
+      "`read_selected_region_events`로 저장된, 변경 사항이 없는 4/4 프로젝트에서 선택한 MIDI 리전 하나의 음을 읽을 수 있습니다. `read_region_events`는 리전을 `record_sequence` 결과와 비교합니다 (#302).",
+      "`save_as`는 Logic이 별도 폴더에 저장한 프로젝트를 찾고 (#2050), `create_marker`는 이름을 붙인 마커를 확인해 줍니다 (#2048)."
     ],
-    "knownLimits": "3.23.2의 알려진 제한 사항: Logic Pro 13.0.1에서는 `logic_edit quantize`가 실행을 거부하며, 프로젝트는 바뀌지 않습니다. 라이브러리에서 이미 선택한 패치를 다른 트랙에 불러오는 문제는 아직 해결되지 않았습니다 (#2000). PostEvent 권한이 없어도 손쉬운 사용으로 트랙과 트랜스포트를 읽고 재생과 정지 버튼을 누르거나 페이더를 움직일 수 있습니다. 마우스 클릭과 키 입력 시뮬레이션은 차단됩니다. 음소거와 솔로에 단축키가 필요하면 `post_event_denied`가 반환될 수 있습니다. macOS 27.3에서 Creator Studio로 이 버전을 확인하지 않았습니다 (#1967). 믹서의 전체 보기에서는 트랙과 리턴에 `mix_` 참조가 없어 검증이 필요한 센드와 출력 변경을 거부합니다. 믹서를 트랙 보기로 바꾸고 `inspect_session`을 다시 실행하세요 (#2012). Flex Pitch 편집에는 Logic이 이미 Flex Pitch로 분석하고 저장한 리전이 필요합니다. Logic 메뉴를 사용하는 명령은 대부분 취소해도 끝까지 실행됩니다. `set_automation`은 모드를 선택하기 전에 취소하면 중단됩니다 (#2010). Logic의 언어가 영어이고 믹서 폭이 좁으면 유형 버튼이 메뉴로 접혀 오른쪽 목록 패널을 닫거나 창을 넓힐 때까지 `rename`, `mute`, `solo`, `arm`이 실행을 거부합니다 (#2026). 한 채널을 함께 쓰는 두 트랙은 하나씩 편집할 수 없습니다. `mute`, `solo`, `arm`, `rename`은 아무것도 쓰기 전에 거부됩니다.",
-    "locales": "3.23.2 릴리스 빌드는 Logic Pro 13.0.1에서 한 언어로 확인했습니다. 10개 언어 전체 검사는 Logic Pro 13.0에서 3.23.0으로 진행했습니다.",
-    "measurementScope": "Logic Pro 13.0.1 (7801.111.1), macOS 26.3 (25D125), Mac 한 대에서 한 언어로 확인했습니다. 이 버전으로 Logic Pro 13.0 이하, Apple Creator Studio에서의 Logic Pro 제어, macOS 27을 포함한 다른 macOS 버전은 확인하지 않았습니다. 10개 언어 전체 검사는 Logic Pro 13.0에서 3.23.0으로 진행했습니다."
+    "knownLimits": "3.24.0의 알려진 제한 사항: 선택한 리전이 트랙 영역의 보이는 부분을 벗어나면 `logic_edit quantize`가 거부합니다. 먼저 화면을 축소하세요. 세션의 스트립이 믹서 창에 다 보이지 않으면 새 Aux를 만들지 않고 거부합니다 (#2046). 프로젝트를 연 직후 첫 센드 변경은 맞게 적용되고도 State B로 답할 수 있습니다. Logic Pro 13.0에서 33번 중 2번 나타났으며, `logic://mixer`는 센드의 현재 상태를 보여 줍니다 (#2046). 트랙 스택을 정확한 위치로 옮기는 기능은 아직 없습니다 (#969). 이름 변경이 하나뿐인 계획은 Logic Pro 13.0.1에서 거부되므로 `logic_tracks rename`을 쓰세요. 세션 복구는 트랙 30개로 측정했으며, 60개에서 폴더까지 만드는 계획은 아직 통과하지 못했습니다 (#1688). `set_tempo_event`는 영어나 한국어 Logic에서만 동작합니다. `logic_edit split`은 영어 Logic에서만 동작하고, 별도의 MIDI 설정과 마디 경계에서 시작하고 끝나는 리전이 필요합니다. PostEvent 권한이 없어도 손쉬운 사용으로 트랙과 트랜스포트를 읽고 재생과 정지 버튼을 누르거나 페이더를 움직일 수 있습니다. 마우스 클릭과 키 입력 시뮬레이션은 차단됩니다. Flex Pitch 편집은 Logic이 이미 분석해 저장한 리전에서만 됩니다. Creator Studio에서의 Logic Pro 제어는 확인하지 않았으며, 그곳에서 테스트해 주시면 도움이 됩니다 (#2048). 채널 하나를 함께 쓰는 두 트랙은 따로 편집할 수 없어서 `mute`, `solo`, `arm`, `rename`이 쓰기 전에 거부됩니다.",
+    "locales": "3.24.0은 공개된 파일로 Logic의 10개 언어에서 짧은 검사를, 한국어와 영어 두 언어에서 전체 릴리스 검사를 마쳤습니다 (Logic Pro 13.0.1).",
+    "measurementScope": "Logic Pro 13.0.1 (7801.111.1), macOS 26.3 (25D125), Mac 한 대에서 공개된 파일로 확인했습니다. 전체 릴리스 검사는 한국어와 영어 두 언어로, 짧은 검사는 Logic의 10개 언어 모두로 진행했습니다. Logic Pro 12.x 이하, Apple Creator Studio에서의 Logic Pro 제어, macOS 27을 포함한 다른 macOS 버전은 확인하지 않았습니다."
   }
 }

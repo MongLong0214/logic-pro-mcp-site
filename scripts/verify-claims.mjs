@@ -69,7 +69,7 @@ for (const claim of claimLedger) {
     assert.equal(claim.expiryPolicy, "on-release-change", `${claim.key}: product evidence expires on release change`);
     assert.equal(claim.expiresAt, null, `${claim.key}: release-pinned evidence has no time expiry`);
     if (claim.sourceType === "release-notes") {
-      const version = /^release-(ko-)?change-\d+$/.test(claim.key) ? "3.23.0" : /^release-(ko-)?earlier$/.test(claim.key) ? "3.23.1" : productFacts.version;
+      const version = /^release-(ko-)?earlier$/.test(claim.key) ? "3.23.2" : productFacts.version;
       assert.equal(claim.sourceUrl, `${productFacts.githubUrl}/releases/tag/v${version}`);
       assert.equal(claim.evidenceFile, `docs/evidence/product-release-v${version}.txt`);
       assert.equal(claim.sourceRef, `${claim.sourceUrl}#${claim.sourceHeading.toLowerCase().replace(/[^a-z0-9 ]/g, "").replaceAll(" ", "-")}`);

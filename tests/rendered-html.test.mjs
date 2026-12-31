@@ -36,7 +36,7 @@ test("Given the production build, when the landing page renders, then product pr
   assert.doesNotMatch(html, /session-demo\.mp4/);
   assert.match(html, /Recording position/);
   assert.match(html, /logic:\/\/system\/operations/);
-  assert.match(html, /39 of 160 operations are live-qualified/);
+  assert.match(html, /41 of 164 operations are live-qualified/);
   assert.match(html, /Claude for Open Source program/);
   assert.match(html, /PUBLIC SURFACE/);
   assert.match(html, /Known limitations/);
@@ -177,11 +177,11 @@ test("Given release-facts.json, when the landing page and llms.txt render, then 
   assert.equal(releaseFacts.changes.length, 8);
   assert.equal(releaseFacts.ko.changes.length, releaseFacts.changes.length);
   assert.ok(home.includes(flat(releaseFacts.ko.locales)));
-  assert.match(home, /3\.23\.2 릴리스 빌드는 Logic Pro 13\.0\.1에서 한 언어로 확인했습니다/);
+  assert.match(home, /3\.24\.0은 공개된 파일로 Logic의 10개 언어에서 짧은 검사를, 한국어와 영어 두 언어에서 전체 릴리스 검사를 마쳤습니다/);
   assert.match(releaseFacts.binarySha256, /^[a-f0-9]{64}$/i);
   const full = flat(await (await render("/llms-full.txt")).text());
   for (const surface of [home, llms, full]) {
-    assert.match(surface, /3\.23\.2 release build was checked on Logic Pro 13\.0\.1 in one language. The full ten-language run was for 3\.23\.0 on Logic Pro 13\.0/);
+    assert.match(surface, /3\.24\.0 release build was checked on Logic Pro 13\.0\.1: the full release check in two languages, Korean and English, and a short check in all ten Logic languages/);
     assert.ok(surface.includes(releaseFacts.binarySha256));
   }
   assert.ok(releaseFacts.changes.every((change) => change.length <= 240));
@@ -190,14 +190,14 @@ test("Given release-facts.json, when the landing page and llms.txt render, then 
     for (const text of [releaseFacts.distribution.github, releaseFacts.distribution.packageManagers, releaseFacts.distribution.getToday, releaseFacts.clientNote]) {
       assert.ok(surface.includes(flat(text)), `missing from rendered output: ${text.slice(0, 60)}`);
     }
-    for (const [notes, title] of [[releaseFacts, "New in 3.23.0"], [releaseFacts.ko, "3.23.0의 새로운 기능"]]) {
+    for (const [notes, title] of [[releaseFacts, "New in 3.24.0"], [releaseFacts.ko, "3.24.0의 새로운 기능"]]) {
       let offset = 0;
       for (const text of [notes.fix, notes.affected, notes.earlier, title, ...notes.changes, notes.knownLimits, notes.measurementScope]) {
         const position = surface.indexOf(flat(text), offset);
         assert.ok(position >= 0, `missing or out of order: ${text.slice(0, 60)}`);
         offset = position + flat(text).length;
       }
-      for (const issue of [2000, 1967, 2012, 2010, 2026]) assert.ok(notes.knownLimits.includes(`#${issue}`));
+      for (const issue of [2046, 969, 1688, 2048]) assert.ok(notes.knownLimits.includes(`#${issue}`));
     }
   }
   assert.ok(home.includes(releaseFacts.releaseDateLabel));

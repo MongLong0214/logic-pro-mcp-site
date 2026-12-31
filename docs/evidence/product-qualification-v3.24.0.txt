@@ -1,0 +1,39 @@
+Source URL: https://github.com/MongLong0214/logic-pro-mcp/blob/v3.24.0/docs/qualification/NOT_QUALIFIED_ON_LOGIC13.md
+Source tag: v3.24.0
+Source path: docs/qualification/NOT_QUALIFIED_ON_LOGIC13.md
+Source headings: Operations not qualified on Logic Pro 13.0.1 (7801.111.1); By reason
+Accessed UTC: 2026-12-31T09:20:58Z
+Expiry policy: on-release-change
+Original source SHA256: 7f206f47af8ea0e1bc14618221d9c7c90b3dff81328d61b5305a7ad09acf9ddc
+Original Git blob SHA: 648392996b3bb37a319092ceaa703cedc350c6bf
+Snapshot note: taken from commit 6a96e3e54cffe2b0aad5798ded4a906f2ca38e0d for v3.24.0.
+
+Exact excerpts (selected, noncontiguous):
+# Operations not qualified on Logic Pro 13.0.1 (7801.111.1)
+
+Generated from `docs/qualification/not-qualified-logic13.json`. Do not edit by hand:
+`QualificationNotQualifiedListTests` fails when this file differs from the generator.
+
+An operation is listed here when the live gate does not EXERCISE it: the real handler ran,
+an independent readback was compared, and (for a write) the restore was read back.
+An operation with a row in the recipe table that the gate cannot read itself is proved by
+`Scripts/livekit/recipe_runner.py`, which the same qualification runs on the same binary.
+Nothing listed here is reported as qualified.
+
+Listed operations: 123
+
+## By reason
+
+| reason | count |
+|---|---|
+| `consent_probe_only` | 3 |
+| `env_precondition` | 1 |
+| `needs_fixture_value_check` | 2 |
+| `readback_not_compared` | 21 |
+| `readback_not_independent` | 1 |
+| `semantic_validator_unavailable` | 12 |
+| `unknown_param_probe_only` | 82 |
+| `unsupported_by_contract` | 1 |
+
+Also from README.md at the same tag, under "Live qualification on Logic Pro 13.0.1":
+The live gate credits an operation only if the real handler ran, an independent readback was compared, and (for a write) the restore was read back. On Logic Pro 13.0.1 (build 7801.111.1), 123 of the 164 operations are **not** qualified; nothing on that list is reported as qualified. The list, with the reason for each, is [docs/qualification/NOT_QUALIFIED_ON_LOGIC13.md](docs/qualification/NOT_QUALIFIED_ON_LOGIC13.md), generated from [docs/qualification/not-qualified-logic13.json](docs/qualification/not-qualified-logic13.json).
